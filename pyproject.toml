@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "symbolic-recursion-coherence"
+version = "0.1.0"
+description = "Symbolic Recursion Meta-Operator for Coherence — Primal Logic sovereign kernel"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.11",
+    "httpx>=0.27",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+mcp = ["mcp>=1.0"]
+hf = ["gradio>=4.0", "mcp>=1.0"]
+all = ["pytest>=8.0", "mcp>=1.0", "gradio>=4.0"]
+
+[project.scripts]
+src-coherence = "symbolic_recursion.cli:main"
+src-mcp = "symbolic_recursion.mcp.server:main"
+src-telegram = "symbolic_recursion.bots.telegram:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["symbolic_recursion*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

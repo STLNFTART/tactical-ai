@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>SRC Proximity Survey</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, sans-serif;
+      background: #0a0e1a;
+      color: #e8ecf4;
+      min-height: 100vh;
+      padding: 1rem;
+    }
+    h1 { font-size: 1.2rem; margin-bottom: 0.25rem; color: #7eb8ff; }
+    .sub { font-size: 0.8rem; color: #8899aa; margin-bottom: 1rem; }
+    .card {
+      background: #141c2e;
+      border: 1px solid #243050;
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .row { display: flex; justify-content: space-between; font-size: 0.85rem; padding: 0.2rem 0; }
+    .val { color: #5dffa0; font-variant-numeric: tabular-nums; }
+    button {
+      width: 100%;
+      padding: 0.9rem;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 0.5rem;
+    }
+    .start { background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; }
+    .stop { background: #374151; color: #fff; }
+    .status { text-align: center; font-size: 0.8rem; color: #8899aa; margin-top: 0.75rem; }
+    .q { font-size: 1.4rem; text-align: center; color: #fbbf24; margin: 0.5rem 0; }
+    .warn { color: #f87171; font-size: 0.75rem; }
+  </style>
+</head>
+<body>
+  <h1>Proximity Survey</h1>
+  <p class="sub">Phone motion + orientation + GPS + network → Q<sub>proximity</sub></p>
+
+  <div class="card">
+    <div class="q" id="qTotal">Q<sub>total</sub> —</div>
+    <div class="row"><span>DM (motion)</span><span class="val" id="dm">—</span></div>
+    <div class="row"><span>DO (orientation)</span><span class="val" id="do">—</span></div>
+    <div class="row"><span>DWi (network)</span><span class="val" id="dwi">—</span></div>
+    <div class="row"><span>DGeo (GPS)</span><span class="val" id="dgeo">—</span></div>
+  </div>
+
+  <div class="card">
+    <div class="row"><span>Accel |a|</span><span class="val" id="accel">—</span></div>
+    <div class="row"><span>Orientation α/β/γ</span><span class="val" id="orient">—</span></div>
+    <div class="row"><span>GPS</span><span class="val" id="gps">—</span></div>
+    <div class="row"><span>Network RTT</span><span class="val" id="rtt">—</span></div>
+    <div class="row"><span>WiFi networks (host)</span><span class="val" id="wifi">—</span></div>
+  </div>
+
+  <button class="start" id="btnStart">Start Phone Survey</button>
+  <button class="stop" id="btnStop" style="display:none">Stop Survey</button>
+  <p class="status" id="status">Tap Start — allow motion &amp; location permissions on your phone.</p>
+  <p class="warn" id="permWarn"></p>
+
+  <script>
+    const deviceId = localStorage.getItem('src_device_id') || ('dev-' + Math.random().toString(36).slice(2, 10));
+    localStorage.setItem('src_device_id', deviceId);
+
+    let interval = null;
+    let geo = { lat: null, lon: null, accuracy: null };
+
+    function netInfo() {
+      const c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      return c ? { rtt: c.rtt, downlink: c.downlink, type: c.effectiveType || c.type || '' } : {};
+    }
+
+    function motionReading() {
+      return new Promise(resolve => {
+        let done = false;
+        const finish = (data) => { if (!done) { done = true; resolve(data); } };
+        const handler = (e) => {
+          const a = e.accelerationIncludingGravity || e.acceleration || {};
+          window.removeEventListener('devicemotion', handler);
+          finish({ ax: a.x||0, ay: a.y||0, az: a.z||0 });
+        };
+        window.addEventListener('devicemotion', handler);
+        setTimeout(() => finish({ ax:0, ay:0, az:0 }), 500);
+      });
+    }
+
+    function orientReading() {
+      if (window.DeviceOrientationEvent) {
+        return new Promise(resolve => {
+          let done = false;
+          const handler = (e) => {
+            window.removeEventListener('deviceorientation', handler);
+            if (!done) { done = true; resolve({ alpha: e.alpha||0, beta: e.beta||0, gamma: e.gamma||0 }); }
+          };
+          window.addEventListener('deviceorientation', handler);
+          setTimeout(() => resolve({ alpha:0, beta:0, gamma:0 }), 500);
+        });
+      }
+      return { alpha:0, beta:0, gamma:0 };
+    }
+
+    async function collectAndSend() {
+      const [motion, orient] = await Promise.all([motionReading(), orientReading()]);
+      const net = netInfo();
+      const payload = {
+        device_id: deviceId,
+        readings: [{
+          timestamp: new Date().toISOString(),
+          accel_x: motion.ax, accel_y: motion.ay, accel_z: motion.az,
+          alpha: orient.alpha, beta: orient.beta, gamma: orient.gamma,
+          latitude: geo.lat, longitude: geo.lon, accuracy_m: geo.accuracy,
+          network_rtt_ms: net.rtt, network_downlink_mbps: net.downlink,
+          network_type: net.type,
+        }]
+      };
+      const mag = Math.sqrt(motion.ax**2 + motion.ay**2 + motion.az**2);
+      document.getElementById('accel').textContent = mag.toFixed(2) + ' m/s²';
+      document.getElementById('orient').textContent =
+        `${orient.alpha?.toFixed(0)}° / ${orient.beta?.toFixed(0)}° / ${orient.gamma?.toFixed(0)}°`;
+      document.getElementById('rtt').textContent = net.rtt != null ? net.rtt + ' ms' : '—';
+
+      const res = await fetch('/api/survey/phone', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      updateDisplay(data);
+    }
+
+    function updateDisplay(data) {
+      const f = data.fused || {};
+      const p = f.proximity || {};
+      document.getElementById('qTotal').innerHTML = `Q<sub>total</sub> ${f.Q_total?.toFixed(3) ?? '—'}`;
+      document.getElementById('dm').textContent = p.DM?.toFixed(3) ?? '—';
+      document.getElementById('do').textContent = p.DO?.toFixed(3) ?? '—';
+      document.getElementById('dwi').textContent = p.DWi?.toFixed(3) ?? '—';
+      document.getElementById('dgeo').textContent = p.DGeo?.toFixed(3) ?? '—';
+      if (data.wifi_count != null)
+        document.getElementById('wifi').textContent = data.wifi_count;
+    }
+
+    async function refreshWifi() {
+      try {
+        const res = await fetch('/api/survey/wifi', { method: 'POST' });
+        const data = await res.json();
+        document.getElementById('wifi').textContent = data.count ?? 0;
+      } catch (_) {}
+    }
+
+    async function requestPermissions() {
+      if (typeof DeviceMotionEvent !== 'undefined' &&
+          typeof DeviceMotionEvent.requestPermission === 'function') {
+        try {
+          const r = await DeviceMotionEvent.requestPermission();
+          if (r !== 'granted') document.getElementById('permWarn').textContent = 'Motion permission denied';
+        } catch (e) { document.getElementById('permWarn').textContent = e.message; }
+      }
+      if (typeof DeviceOrientationEvent !== 'undefined' &&
+          typeof DeviceOrientationEvent.requestPermission === 'function') {
+        try { await DeviceOrientationEvent.requestPermission(); } catch (_) {}
+      }
+    }
+
+    document.getElementById('btnStart').onclick = async () => {
+      await requestPermissions();
+      navigator.geolocation.watchPosition(
+        pos => {
+          geo = { lat: pos.coords.latitude, lon: pos.coords.longitude, accuracy: pos.coords.accuracy };
+          document.getElementById('gps').textContent =
+            `${geo.lat.toFixed(4)}, ${geo.lon.toFixed(4)} (±${geo.accuracy?.toFixed(0)}m)`;
+        },
+        () => document.getElementById('permWarn').textContent = 'Location permission denied',
+        { enableHighAccuracy: true, maximumAge: 5000 }
+      );
+      document.getElementById('btnStart').style.display = 'none';
+      document.getElementById('btnStop').style.display = 'block';
+      document.getElementById('status').textContent = 'Surveying… sending every 2s';
+      await refreshWifi();
+      await collectAndSend();
+      interval = setInterval(collectAndSend, 2000);
+    };
+
+    document.getElementById('btnStop').onclick = () => {
+      clearInterval(interval);
+      document.getElementById('btnStart').style.display = 'block';
+      document.getElementById('btnStop').style.display = 'none';
+      document.getElementById('status').textContent = 'Survey stopped.';
+    };
+
+    refreshWifi();
+    fetch(`/api/survey/status?device_id=${deviceId}`).then(r => r.json()).then(updateDisplay).catch(() => {});
+  </script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+"""MCP server for Symbolic Recursion Coherence kernel tools."""

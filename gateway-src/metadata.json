@@ -1,0 +1,6 @@
+{
+  "name": "State Sync & Physics Compute Gateway",
+  "description": "Secure synchronization gateway with access token control and real-time physics compute loops for signal attenuation and attractor stability.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

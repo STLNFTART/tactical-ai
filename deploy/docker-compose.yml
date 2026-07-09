@@ -1,0 +1,22 @@
+services:
+  symbolic-recursion:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - GATEWAY_URL=http://physics-gateway:3000
+      - GATEWAY_TOKEN=${GATEWAY_TOKEN:-pilot-console-primary-jwt-fallback-x992z}
+    depends_on:
+      - physics-gateway
+
+  physics-gateway:
+    build:
+      context: ../gateway-src
+      dockerfile: ../deploy/Dockerfile.gateway
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - INITIAL_AUTH_TOKEN=${GATEWAY_TOKEN:-pilot-console-primary-jwt-fallback-x992z}

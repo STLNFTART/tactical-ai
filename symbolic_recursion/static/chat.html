@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coherence Chat — Symbolic Recursion Inference</title>
+  <style>
+    :root { --bg:#0a0e17; --panel:#111827; --border:#1e293b; --accent:#22d3ee; --accent2:#a78bfa; --green:#34d399; --text:#e2e8f0; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:system-ui,sans-serif; background:var(--bg); color:var(--text); height:100vh; display:flex; flex-direction:column; }
+    header { display:flex; justify-content:space-between; align-items:center; padding:0.75rem 1.25rem; border-bottom:1px solid var(--border); background:var(--panel); }
+    header h1 { font-size:1rem; } header h1 span { color:var(--accent2); }
+    .links a { color:var(--muted); font-size:0.75rem; margin-left:0.75rem; text-decoration:none; }
+    .links a:hover { color:var(--accent); }
+    #status { font-size:0.7rem; color:var(--green); }
+    main { flex:1; display:flex; flex-direction:column; max-width:900px; width:100%; margin:0 auto; padding:1rem; overflow:hidden; }
+    #messages { flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:0.75rem; padding-bottom:1rem; }
+    .msg { max-width:88%; padding:0.75rem 1rem; border-radius:12px; font-size:0.9rem; line-height:1.5; white-space:pre-wrap; }
+    .msg.user { align-self:flex-end; background:rgba(34,211,238,0.15); border:1px solid rgba(34,211,238,0.3); }
+    .msg.assistant { align-self:flex-start; background:var(--panel); border:1px solid var(--border); }
+    .msg .meta { font-size:0.65rem; color:var(--muted); margin-top:0.4rem; }
+    .input-row { display:flex; gap:0.5rem; padding-top:0.5rem; border-top:1px solid var(--border); }
+    #input { flex:1; background:var(--panel); border:1px solid var(--border); color:var(--text); padding:0.65rem 0.85rem; border-radius:10px; font-size:0.9rem; resize:none; min-height:44px; max-height:120px; }
+    button { background:linear-gradient(135deg,rgba(34,211,238,0.2),rgba(167,139,250,0.2)); border:1px solid var(--accent2); color:var(--accent2); padding:0.5rem 1rem; border-radius:8px; cursor:pointer; font-weight:600; }
+    button:disabled { opacity:0.5; }
+    .suggestions { display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.75rem; }
+    .suggestions button { font-size:0.72rem; padding:0.35rem 0.6rem; border-color:var(--border); color:var(--muted); background:var(--panel); }
+    .typing { color:var(--muted); font-size:0.8rem; font-style:italic; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Coherence <span>Chat</span></h1>
+      <div id="status">Hugging Face inference · kernel tools active</div>
+    </div>
+    <div class="links">
+      <a href="/dashboard">Dashboard</a>
+      <a href="http://localhost:3000" target="_blank">Gateway</a>
+      <button id="clear-btn" style="margin-left:0.5rem">Clear</button>
+    </div>
+  </header>
+  <main>
+    <div class="suggestions">
+      <button data-q="What is the live coherence state from public sensors?">Live sensors</button>
+      <button data-q="Run benchmarks — how does symbolic recursion compare to gradient and Fourier?">Benchmarks</button>
+      <button data-q="Explain Dx(t) and O(f) for my current Q(t) series.">Dx & O(f)</button>
+      <button data-q="Fuse 3IA Atlas with current sensor data — are we converged?">3IA Atlas</button>
+      <button data-q="Diagnose recursion integrity — is collapse risk present?">Collapse diagnostic</button>
+    </div>
+    <div id="messages"></div>
+    <div id="typing" class="typing" style="display:none">Kernel computing…</div>
+    <div class="input-row">
+      <textarea id="input" rows="1" placeholder="Chat with the Symbolic Recursion inference model…"></textarea>
+      <button id="send-btn">Send</button>
+    </div>
+  </main>
+  <script>
+    const sessionId = 'chat-' + Math.random().toString(36).slice(2, 10);
+    const msgs = document.getElementById('messages');
+    const input = document.getElementById('input');
+    const sendBtn = document.getElementById('send-btn');
+    const typing = document.getElementById('typing');
+
+    function addMsg(role, text, meta) {
+      const d = document.createElement('div');
+      d.className = 'msg ' + role;
+      d.textContent = text;
+      if (meta) { const m = document.createElement('div'); m.className = 'meta'; m.textContent = meta; d.appendChild(m); }
+      msgs.appendChild(d);
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+
+    async function send(text) {
+      if (!text.trim()) return;
+      addMsg('user', text.trim());
+      input.value = '';
+      sendBtn.disabled = true;
+      typing.style.display = 'block';
+      try {
+        const r = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: text.trim(), session_id: sessionId }),
+        });
+        const d = await r.json();
+        if (!r.ok) throw new Error(d.detail || 'Chat failed');
+        const meta = `model: ${d.model} · tools: ${(d.tools_used||[]).join(', ')}` +
+          (d.semantic_coherence != null ? ` · semantic coherence: ${(d.semantic_coherence*100).toFixed(1)}%` : '');
+        addMsg('assistant', d.reply, meta);
+      } catch (e) {
+        addMsg('assistant', 'Error: ' + e.message);
+      } finally {
+        sendBtn.disabled = false;
+        typing.style.display = 'none';
+      }
+    }
+
+    sendBtn.onclick = () => send(input.value);
+    input.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(input.value); } };
+    document.querySelectorAll('.suggestions button').forEach(b => b.onclick = () => send(b.dataset.q));
+    document.getElementById('clear-btn').onclick = async () => {
+      await fetch('/api/chat/clear', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({session_id: sessionId}) });
+      msgs.innerHTML = '';
+      addMsg('assistant', 'Session cleared. I am the Symbolic Recursion Coherence inference model — grounded in live kernel tools and Hugging Face.');
+    };
+
+    fetch('/api/inference/status').then(r => r.json()).then(s => {
+      document.getElementById('status').textContent =
+        `HF: ${s.huggingface?.authenticated ? s.huggingface.name || 'connected' : 'offline'} · model: ${s.chat_model || 'auto'}`;
+    }).catch(() => {});
+
+    addMsg('assistant', 'Symbolic Recursion Coherence inference online. I run live sensor feeds, Dx(t)/O(f) integrals, benchmarks, and 3IA Atlas fusion before every reply. Powered by Hugging Face + your sovereign kernel.');
+  </script>
+</body>
+</html>

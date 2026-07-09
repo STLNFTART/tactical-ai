@@ -1,0 +1,11 @@
+.env
+.env.local
+node_modules/
+gateway-src/node_modules/
+**/__pycache__/
+.pytest_cache/
+*.pyc
+integration_report.json
+config/resources.json
+symbolic_recursion_coherence.egg-info/
+.git/

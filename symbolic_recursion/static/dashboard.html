@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SRC Verification Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg:#0a0e17; --panel:#111827; --border:#1e293b; --accent:#22d3ee;
+      --accent2:#a78bfa; --green:#34d399; --amber:#fbbf24; --red:#f87171;
+      --text:#e2e8f0; --muted:#94a3b8;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;
+      background-image:radial-gradient(ellipse 80% 50% at 50% -20%,rgba(34,211,238,.1),transparent)}
+    header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;
+      padding:1rem 1.5rem;border-bottom:1px solid var(--border);background:rgba(17,24,39,.9);
+      position:sticky;top:0;z-index:10;gap:.75rem}
+    header h1{font-size:1.05rem} header h1 span{color:var(--accent)}
+    .nav{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+    .nav a,.nav button{font-size:.75rem;padding:.35rem .7rem;border-radius:6px;text-decoration:none;
+      border:1px solid var(--border);color:var(--muted);background:var(--panel);cursor:pointer}
+    .nav a:hover,.nav button:hover{color:var(--accent);border-color:var(--accent)}
+    .pill{font-size:.72rem;padding:.25rem .6rem;border-radius:999px;border:1px solid var(--border)}
+    .pill.ok{color:var(--green);border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.1)}
+    .pill.warn{color:var(--amber);border-color:rgba(251,191,36,.4)}
+    .pill.bad{color:var(--red);border-color:rgba(248,113,113,.4)}
+    main{padding:1.25rem 1.5rem 2.5rem;max-width:1400px;margin:0 auto}
+    .grid{display:grid;gap:1rem}
+    .g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)}
+    .g4{grid-template-columns:repeat(4,1fr)}
+    @media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr}}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:1rem}
+    .card h2{font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.65rem}
+    .metric{font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums}
+    .metric.sm{font-size:1rem}
+    .lbl{font-size:.72rem;color:var(--muted);margin-top:.15rem}
+    .section{font-size:.82rem;font-weight:600;margin:1.25rem 0 .6rem;color:var(--text)}
+    .check{display:flex;align-items:center;gap:.6rem;padding:.45rem 0;border-bottom:1px solid var(--border);font-size:.82rem}
+    .check:last-child{border:none}
+    .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+    .dot.ok{background:var(--green)} .dot.bad{background:var(--red)} .dot.warn{background:var(--amber)}
+    .check .name{flex:1;font-weight:500}
+    .check .detail{color:var(--muted);font-size:.72rem;max-width:45%;text-align:right}
+    .sensor-row{display:flex;justify-content:space-between;padding:.35rem 0;border-bottom:1px solid var(--border);font-size:.82rem}
+    .sensor-row .val{color:var(--accent);font-weight:600}
+    .chart-wrap{height:220px;position:relative}
+    table{width:100%;border-collapse:collapse;font-size:.75rem}
+    th,td{padding:.4rem;border-bottom:1px solid var(--border);text-align:left}
+    th{color:var(--muted);font-size:.65rem;text-transform:uppercase}
+    .gain-pos{color:var(--green)} .gain-neg{color:var(--red)}
+    input,select{background:var(--bg);border:1px solid var(--border);color:var(--text);
+      padding:.4rem;border-radius:6px;font-size:.8rem;width:100%}
+    .form-row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:end;margin-bottom:.5rem}
+    .form-group{flex:1;min-width:90px}
+    .form-group label{display:block;font-size:.65rem;color:var(--muted);margin-bottom:.2rem}
+    .wifi-item{font-size:.78rem;padding:.3rem 0;border-bottom:1px solid var(--border)}
+    .wifi-bar{height:4px;background:var(--border);border-radius:2px;margin-top:.2rem}
+    .wifi-bar span{display:block;height:100%;background:var(--accent);border-radius:2px}
+    .quick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.5rem}
+    .quick-grid a{display:block;text-align:center;padding:.6rem;border:1px solid var(--border);
+      border-radius:8px;color:var(--accent2);text-decoration:none;font-size:.78rem}
+    .quick-grid a:hover{border-color:var(--accent2);background:rgba(167,139,250,.08)}
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>SRC <span>Verification Dashboard</span></h1>
+      <div style="font-size:.68rem;color:var(--muted)">Check all agent work · Q(t) · proximity · MCP · bots</div>
+    </div>
+    <div class="nav">
+      <span id="overall-pill" class="pill warn">Checking…</span>
+      <a href="/chat">Chat</a>
+      <a href="/survey">Phone Survey</a>
+      <a href="http://localhost:3000" target="_blank">Gateway</a>
+      <button id="refresh-btn">↻ Run All Checks</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="section">Quick Links</div>
+    <div class="quick-grid" style="margin-bottom:1rem">
+      <a href="/chat">💬 Coherence Chat</a>
+      <a href="/survey">📱 Phone Sensors</a>
+      <a href="/api/system/verify" target="_blank">🔍 Verify API</a>
+      <a href="/api/inference/status" target="_blank">🤗 HF Status</a>
+      <a href="https://dontelightfoot-symbolic-recursive-engine.hf.space" target="_blank">🌀 HF Space</a>
+      <a href="/api/webhook/hf/log" target="_blank">🔔 Webhook Log</a>
+    </div>
+
+    <div class="grid g4" style="margin-bottom:1rem">
+      <div class="card"><h2>Q Environmental</h2><div class="metric" id="m-qenv">—</div><div class="lbl">DT+DP+DEM+DW</div></div>
+      <div class="card"><h2>Q Proximity</h2><div class="metric" id="m-qprox">—</div><div class="lbl">DM+DO+DWi+DGeo</div></div>
+      <div class="card"><h2>Q Total</h2><div class="metric" id="m-qtot">—</div><div class="lbl">Environmental + proximity</div></div>
+      <div class="card"><h2>Coherence</h2><div class="metric" id="m-coh">—</div><div class="lbl">Retention score</div></div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h2>System Verification</h2>
+        <div id="verify-list"><div style="color:var(--muted);font-size:.8rem">Running checks…</div></div>
+      </div>
+      <div class="card">
+        <h2>Inference &amp; Agents</h2>
+        <div class="sensor-row"><span>HF Model</span><span class="val" id="inf-model">—</span></div>
+        <div class="sensor-row"><span>HF Authenticated</span><span class="val" id="inf-auth">—</span></div>
+        <div class="sensor-row"><span>Providers</span><span class="val" id="inf-prov">—</span></div>
+        <div class="sensor-row"><span>MCP Tools</span><span class="val">14 tools</span></div>
+        <div class="sensor-row"><span>Telegram</span><span class="val" id="tg-status">—</span></div>
+        <div class="sensor-row"><span>Slack</span><span class="val" id="slack-status">—</span></div>
+      </div>
+    </div>
+
+    <div class="section">Environmental Sensors</div>
+    <div class="grid g2">
+      <div class="card">
+        <h2>Live Components</h2>
+        <div class="sensor-row"><span>DT Temperature</span><span class="val" id="s-dt">—</span></div>
+        <div class="sensor-row"><span>DP Pressure</span><span class="val" id="s-dp">—</span></div>
+        <div class="sensor-row"><span>DEM Geomagnetic</span><span class="val" id="s-dem">—</span></div>
+        <div class="sensor-row"><span>DW Wind</span><span class="val" id="s-dw">—</span></div>
+        <div class="sensor-row"><span>Dx instant</span><span class="val" id="s-dx">—</span></div>
+      </div>
+      <div class="card">
+        <h2>Proximity (Phone + WiFi)</h2>
+        <div class="sensor-row"><span>DM Motion</span><span class="val" id="p-dm">—</span></div>
+        <div class="sensor-row"><span>DO Orientation</span><span class="val" id="p-do">—</span></div>
+        <div class="sensor-row"><span>DWi Network/WiFi</span><span class="val" id="p-dwi">—</span></div>
+        <div class="sensor-row"><span>DGeo GPS</span><span class="val" id="p-dgeo">—</span></div>
+        <div class="sensor-row"><span>Phone readings</span><span class="val" id="p-readings">—</span></div>
+        <p style="font-size:.7rem;color:var(--muted);margin-top:.5rem">
+          No phone data? Open <a href="/survey" style="color:var(--accent)">/survey</a> on your phone.
+        </p>
+      </div>
+    </div>
+
+    <div class="section">WiFi Environment</div>
+    <div class="card" style="margin-bottom:1rem">
+      <button id="wifi-btn" style="margin-bottom:.75rem">Scan WiFi Now</button>
+      <div id="wifi-list" style="color:var(--muted);font-size:.8rem">Click Scan to survey nearby networks.</div>
+    </div>
+
+    <div class="section">Trajectories</div>
+    <div class="grid g2" style="margin-bottom:1rem">
+      <div class="card">
+        <h2>Q(t) &amp; Dx(t)</h2>
+        <div class="form-row">
+          <div class="form-group"><label>Lat</label><input id="lat" type="number" step=".001" value="38.627"/></div>
+          <div class="form-group"><label>Lon</label><input id="lon" type="number" step=".001" value="-90.199"/></div>
+          <div class="form-group"><label>Hours</label><select id="hours"><option>12</option><option selected>24</option><option>48</option></select></div>
+          <button id="series-btn">Load</button>
+        </div>
+        <div class="chart-wrap"><canvas id="chart-main"></canvas></div>
+      </div>
+      <div class="card">
+        <h2>Atlas Fusion</h2>
+        <div class="sensor-row"><span>Atlas state</span><span class="val" id="a-state">—</span></div>
+        <div class="sensor-row"><span>Offset from D=149.999</span><span class="val" id="a-off">—</span></div>
+        <div class="sensor-row"><span>Converged</span><span class="val" id="a-conv">—</span></div>
+        <div class="sensor-row"><span>EWIC control</span><span class="val" id="a-ewic">—</span></div>
+      </div>
+    </div>
+
+    <div class="section">Operator Benchmarks</div>
+    <div class="card">
+      <table id="bench-table">
+        <thead><tr><th>Operator</th><th>Baseline</th><th>Recursion</th><th>Gain</th></tr></thead>
+        <tbody><tr><td colspan="4">Loading…</td></tr></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    const API = location.origin;
+    let chart = null;
+    const fmt = (n,d=2) => n==null||isNaN(n)?'—':Number(n).toFixed(d);
+
+    async function api(path, opts) {
+      const r = await fetch(API+path, opts);
+      if (!r.ok) throw new Error(await r.text());
+      return r.json();
+    }
+
+    function renderChecks(checks) {
+      document.getElementById('verify-list').innerHTML = (checks||[]).map(c => {
+        const cls = c.ok ? 'ok' : (['Telegram Bot','Slack Bot','Physics Gateway','Proximity Survey'].includes(c.name) ? 'warn' : 'bad');
+        const dot = c.ok ? 'ok' : (cls==='warn' ? 'warn' : 'bad');
+        return `<div class="check"><span class="dot ${dot}"></span><span class="name">${c.name}</span><span class="detail">${c.detail||''}</span></div>`;
+      }).join('');
+    }
+
+    async function loadVerify() {
+      try {
+        const v = await api('/api/system/verify');
+        renderChecks(v.checks);
+        const pill = document.getElementById('overall-pill');
+        pill.textContent = v.all_ok ? '✓ Core systems OK' : '⚠ Some checks need attention';
+        pill.className = 'pill ' + (v.all_ok ? 'ok' : 'warn');
+        const tg = v.checks.find(c=>c.name==='Telegram Bot');
+        const sl = v.checks.find(c=>c.name==='Slack Bot');
+        document.getElementById('tg-status').textContent = tg?.ok ? 'Configured' : 'Set TELEGRAM_BOT_TOKEN';
+        document.getElementById('slack-status').textContent = sl?.ok ? 'Configured' : 'Set SLACK_BOT_TOKEN';
+      } catch(e) {
+        document.getElementById('overall-pill').textContent = 'API Offline';
+        document.getElementById('overall-pill').className = 'pill bad';
+        document.getElementById('verify-list').innerHTML = `<div style="color:var(--red)">${e.message}</div>`;
+      }
+    }
+
+    async function loadInference() {
+      try {
+        const i = await api('/api/inference/status');
+        document.getElementById('inf-model').textContent = i.chat_model||'—';
+        document.getElementById('inf-auth').textContent = i.token_configured ? 'Yes' : 'No';
+        document.getElementById('inf-prov').textContent = (i.providers||[]).join(', ');
+      } catch(_) {}
+    }
+
+    async function loadLive() {
+      const lat = +document.getElementById('lat').value;
+      const lon = +document.getElementById('lon').value;
+      const live = await api('/api/feed/live', {method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({latitude:lat,longitude:lon,hours:1})});
+      const s = live.snapshot||{};
+      document.getElementById('m-qenv').textContent = fmt(s.Q_t);
+      document.getElementById('s-dt').textContent = fmt(s.DT)+' °C';
+      document.getElementById('s-dp').textContent = fmt(s.DP)+' hPa';
+      document.getElementById('s-dem').textContent = fmt(s.DEM)+' Kp';
+      document.getElementById('s-dw').textContent = fmt(s.DW)+' m/s';
+      document.getElementById('s-dx').textContent = fmt(live.dx_instant);
+    }
+
+    async function loadSurvey() {
+      try {
+        const d = await api('/api/survey/status');
+        const p = d.proximity||{};
+        const f = d.fused||{};
+        document.getElementById('m-qprox').textContent = fmt(p.Q_proximity);
+        document.getElementById('m-qtot').textContent = fmt(f.Q_total);
+        document.getElementById('p-dm').textContent = fmt(p.DM,3);
+        document.getElementById('p-do').textContent = fmt(p.DO,3);
+        document.getElementById('p-dwi').textContent = fmt(p.DWi,3);
+        document.getElementById('p-dgeo').textContent = fmt(p.DGeo,3);
+        document.getElementById('p-readings').textContent = (d.store?.readings_per_device ?
+          Object.values(d.store.readings_per_device).reduce((a,b)=>a+b,0) : 0) + ' total';
+      } catch(_) {}
+    }
+
+    async function loadSeries() {
+      const lat=+document.getElementById('lat').value, lon=+document.getElementById('lon').value;
+      const hours=+document.getElementById('hours').value;
+      const s = await api('/api/feed/series',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({latitude:lat,longitude:lon,hours})});
+      document.getElementById('m-coh').textContent = fmt((s.coherence_retention||0)*100,1)+'%';
+      const a = s.atlas_fusion||{}, p = s.primal_bridge||{};
+      document.getElementById('a-state').textContent = fmt(a.atlas_final_state,4);
+      document.getElementById('a-off').textContent = fmt(a.offset_from_attractor,4);
+      document.getElementById('a-conv').textContent = a.converged?'✓':'○';
+      document.getElementById('a-ewic').textContent = fmt(p.ewic_control,4);
+      const labels=(s.timestamps||[]).map(t=>String(t).slice(11,16));
+      const ctx=document.getElementById('chart-main');
+      if(chart) chart.destroy();
+      chart=new Chart(ctx,{type:'line',data:{labels,datasets:[
+        {label:'Q(t)',data:s.q_series||[],borderColor:'#22d3ee',tension:.3,pointRadius:0,fill:false},
+        {label:'Dx(t)',data:s.dx_series||[],borderColor:'#a78bfa',tension:.3,pointRadius:0,fill:false},
+      ]},options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{labels:{color:'#94a3b8'}}},
+        scales:{x:{ticks:{color:'#64748b',maxTicksLimit:8},grid:{color:'#1e293b'}},
+                 y:{ticks:{color:'#64748b'},grid:{color:'#1e293b'}}}}});
+    }
+
+    async function loadBench() {
+      const d = await api('/api/benchmarks');
+      document.querySelector('#bench-table tbody').innerHTML=(d.table||[]).map(r=>{
+        const g=r.gain_pct; const c=g>=0?'gain-pos':'gain-neg';
+        return `<tr><td>${r.operator}</td><td>${r.baseline_retention_pct}%</td><td>${r.recursion_retention_pct}%</td><td class="${c}">${g>=0?'+':''}${g}%</td></tr>`;
+      }).join('');
+    }
+
+    async function scanWifi() {
+      document.getElementById('wifi-btn').disabled=true;
+      try {
+        const d = await api('/api/survey/wifi',{method:'POST'});
+        if (!d.count) {
+          document.getElementById('wifi-list').innerHTML='No networks found (requires Windows WiFi).';
+          return;
+        }
+        document.getElementById('wifi-list').innerHTML=d.networks.map(n=>
+          `<div class="wifi-item"><div style="display:flex;justify-content:space-between">
+            <span>${n.ssid}</span><span>${n.signal_pct}% ch${n.channel}</span></div>
+            <div class="wifi-bar"><span style="width:${n.signal_pct}%"></span></div></div>`
+        ).join('');
+        await loadSurvey();
+      } finally { document.getElementById('wifi-btn').disabled=false; }
+    }
+
+    async function runAll() {
+      document.getElementById('refresh-btn').disabled=true;
+      try {
+        await Promise.all([loadVerify(),loadInference(),loadLive(),loadSurvey(),loadSeries(),loadBench()]);
+      } catch(e) { console.error(e); }
+      finally { document.getElementById('refresh-btn').disabled=false; }
+    }
+
+    document.getElementById('refresh-btn').onclick=runAll;
+    document.getElementById('series-btn').onclick=loadSeries;
+    document.getElementById('wifi-btn').onclick=scanWifi;
+    runAll();
+    setInterval(()=>{loadVerify();loadLive();loadSurvey();},30000);
+  </script>
+</body>
+</html>
