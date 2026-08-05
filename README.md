@@ -38,6 +38,18 @@ metrics:
   - semantic_coherence
 ---
 
+# Symbolic Recursion Coherence
+
+**Author:** Donte Lightfoot · **License:** MIT · **Status:** Open research
+
+> **Public mirrors**
+> - GitHub: https://github.com/STLNFTART/tactical-ai  
+> - Hugging Face (full stack): https://huggingface.co/dontelightfoot/symbolic-recursion-coherence  
+> - Hugging Face (Amyloid package): https://huggingface.co/dontelightfoot/amyloid-beta-42-quantum-prototype  
+> - Portal: https://huggingface.co/spaces/dontelightfoot/symbolic-recursive-engine  
+
+**Amyloid beta-42:** 4-qubit truncated quantum prototype with the **full circuit embedded in the model**. Not clinical. Not full biology.
+
 # Symbolic Recursive Engine
 
 **Symbolic Recursion Coherence Kernel** — a tool-augmented inference system for coherence diagnostics, live environmental sensing, PrimalLang v3 physics, and agent-to-agent (MCP) compute.
