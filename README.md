@@ -4,11 +4,12 @@ emoji: 🌀
 colorFrom: blue
 colorTo: purple
 sdk: gradio
-sdk_version: 4.44.0
-python_version: 3.12
+sdk_version: 5.9.1
+python_version: "3.12"
 app_file: huggingface/app.py
 pinned: false
 license: mit
+short_description: SRC kernel — Dx/O(f), live Q(t), PrimalLang, MCP tools
 language:
   - en
 tags:
@@ -45,13 +46,28 @@ Based on *Symbolic Recursion as a Meta-Operator for Coherence in Complex Systems
 
 ## Model Description
 
-This Space is **not a standalone fine-tuned weights checkpoint**. It is a **tool-augmented inference application** that:
+This Space / repo is **not a standalone fine-tuned weights checkpoint**. It is a **tool-augmented research stack** that:
 
 1. Pulls live sensor data (Open-Meteo weather + NOAA K-index) into composite **Q(t) = DT + DP + DEM + DW**
 2. Integrates **Dx(t) = ∫ a·Q(t) dt** and meta-operator **O(f)(t) = ∫ b·f(t) dt**
 3. Routes chat through Hugging Face Inference Providers (Llama 3.1 8B primary) with kernel tool context
-4. Exposes **14 MCP tools** for Cursor, Claude, and other agents
+4. Exposes MCP tools for Cursor, Claude, and other agents
 5. Runs **PrimalLang v3** cymatics / quantum / plate-physics scripts
+6. Includes **Amyloid beta-42** 4-qubit quantum prototype (full circuit embedded in the model)
+7. Includes **DBITS** (Dynamic Quantum Bits) proofs and simulation modules
+
+### Amyloid beta-42 (open exhibit)
+
+```python
+from symbolic_recursion.models.amyloid_beta import AmyloidBeta42Model
+m = AmyloidBeta42Model()
+print(m.run())           # package verification + metrics
+print(m.full_circuit)    # complete circuit dump (not truncated)
+```
+
+**Claim boundary:** 4-site truncated Aβ42-labeled quantum prototype. Not a full biological model. Not medical advice.
+
+Package: `models/amyloid_beta/` · Portfolio: `models/amyloid_beta/SCHOLARSHIP_PORTFOLIO.md`
 
 | Constant | Value |
 |----------|-------|

@@ -77,22 +77,31 @@
       input.value = '';
       sendBtn.disabled = true;
       typing.style.display = 'block';
+      typing.textContent = 'Thinking… (tools only when needed; max ~45s)';
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 50000);
       try {
         const r = await fetch('/api/chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ message: text.trim(), session_id: sessionId }),
+          signal: ctrl.signal,
         });
         const d = await r.json();
         if (!r.ok) throw new Error(d.detail || 'Chat failed');
-        const meta = `model: ${d.model} · tools: ${(d.tools_used||[]).join(', ')}` +
-          (d.semantic_coherence != null ? ` · semantic coherence: ${(d.semantic_coherence*100).toFixed(1)}%` : '');
+        // User-facing: answer only. Optional quiet meta (no tool dumps).
+        const meta = d.model ? `model: ${d.model}` : '';
         addMsg('assistant', d.reply, meta);
       } catch (e) {
-        addMsg('assistant', 'Error: ' + e.message);
+        const msg = e.name === 'AbortError'
+          ? 'Timed out after 50s. Conceptual questions should be fast — try again or check HF_TOKEN / network.'
+          : ('Error: ' + e.message);
+        addMsg('assistant', msg);
       } finally {
+        clearTimeout(timer);
         sendBtn.disabled = false;
         typing.style.display = 'none';
+        typing.textContent = 'Thinking…';
       }
     }
 
@@ -110,7 +119,7 @@
         `HF: ${s.huggingface?.authenticated ? s.huggingface.name || 'connected' : 'offline'} · model: ${s.chat_model || 'auto'}`;
     }).catch(() => {});
 
-    addMsg('assistant', 'Symbolic Recursion Coherence inference online. I run live sensor feeds, Dx(t)/O(f) integrals, benchmarks, and 3IA Atlas fusion before every reply. Powered by Hugging Face + your sovereign kernel.');
+    addMsg('assistant', 'Hi — ask me anything. I answer in plain language. I only run sensors, verification, or Lightfoot-Lambda when you ask for those tools.');
   </script>
 </body>
 </html>

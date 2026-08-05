@@ -1,0 +1,95 @@
+ID                Type               Language  Path
+1864921306935087  DASHBOARD                    /Users/donte.lightfoot@gmail.com/Workspace Usage Dashboard.lvdash.json
+1698267489157723  DASHBOARD                    /Users/donte.lightfoot@gmail.com/Bike share data analysis.lvdash.json
+4267007355882651  NOTEBOOK           PYTHON    /Users/donte.lightfoot@gmail.com/Google Drive Full Ingestion Pipeline
+1243911473694055  NOTEBOOK           PYTHON    /Users/donte.lightfoot@gmail.com/UAV Hardware Telemetry - Real-Time Streaming
+4337717170927273  FILE                         /Users/donte.lightfoot@gmail.com/402214643-Introduction-to-Functional-Differential-Equations-J-Hale-Springer-1993-458s-pdf.pdf
+3724625538303658  FILE                         /Users/donte.lightfoot@gmail.com/codrone_primal_integration.py
+1346021998683953  MLFLOW_EXPERIMENT            /Users/donte.lightfoot@gmail.com/Test
+1392907028090430  DIRECTORY                    /Users/donte.lightfoot@gmail.com/Get Started with Data Engineering
+576239225834922   FILE                         /Users/donte.lightfoot@gmail.com/algorithm_comparison.png
+1719084447091912  DESIGNER_FILE                /Users/donte.lightfoot@gmail.com/Visual data prep 2026-07-10 18:13:09.designer.ipynb
+2451973574279144  DASHBOARD                    /Users/donte.lightfoot@gmail.com/New Dashboard 2026-05-13 23:41:43.lvdash.json
+4337717170927271  DIRECTORY                    /Users/donte.lightfoot@gmail.com/RIEF_Quantum_Depth_Breakthrough
+4337717170927272  FILE                         /Users/donte.lightfoot@gmail.com/RIEF_Quantum_Depth_Breakthrough.pdf
+4337717170927227  FILE                         /Users/donte.lightfoot@gmail.com/chip_architecture.png
+1705161446151590  DASHBOARD                    /Users/donte.lightfoot@gmail.com/New Dashboard 2026-07-24 00:10:40.lvdash.json
+4337717170927228  FILE                         /Users/donte.lightfoot@gmail.com/protein_circuit_cirq_1768487674923.py
+4337717170927229  FILE                         /Users/donte.lightfoot@gmail.com/protein_circuit_qiskit_1768506442112.py
+4337717170927230  FILE                         /Users/donte.lightfoot@gmail.com/protein_cymatics.py
+4337717170927231  FILE                         /Users/donte.lightfoot@gmail.com/protein_cymatics_proof_1768506353415.tex
+4337717170927232  FILE                         /Users/donte.lightfoot@gmail.com/protein_circuit_qiskit_1768492514812.py
+4337717170927233  FILE    /Users/donte.lightfoot@gmail.com/protein_cymatics_proof_1768524197115.tex
+4337717170927234  FILE    /Users/donte.lightfoot@gmail.com/protein2.py
+4337717170927235  FILE    /Users/donte.lightfoot@gmail.com/qiskit_insulin_results.py
+4337717170927236  FILE    /Users/donte.lightfoot@gmail.com/QC2.py
+4337717170927237  FILE    /Users/donte.lightfoot@gmail.com/protein_cymatics_proof_1768682417592.tex
+4337717170927238  FILE    /Users/donte.lightfoot@gmail.com/QC2.txt
+4337717170927239  FILE    /Users/donte.lightfoot@gmail.com/qiskitHDAC1HDAC2P53BRAFMYCSTAT3NFKB.py
+4337717170927240  FILE    /Users/donte.lightfoot@gmail.com/qiskit_insulin_results
+4337717170927241  FILE    /Users/donte.lightfoot@gmail.com/qiskit_insulin.py
+4337717170927242  FILE    /Users/donte.lightfoot@gmail.com/R^n
+4337717170927243  FILE    /Users/donte.lightfoot@gmail.com/qml_first_model_cirq.py
+4337717170927244  FILE    /Users/donte.lightfoot@gmail.com/qrcode_chatgpt.com.png
+4337717170927245  FILE    /Users/donte.lightfoot@gmail.com/quantum_msrief_rpo_best_param_bundle.py
+4337717170927246  FILE    /Users/donte.lightfoot@gmail.com/Quantum_State_Evolution_proof.md
+4337717170927247  FILE    /Users/donte.lightfoot@gmail.com/replit.py
+4337717170927248  FILE    /Users/donte.lightfoot@gmail.com/requirements.txt
+4337717170927249  FILE    /Users/donte.lightfoot@gmail.com/run_rief_on_all_cmb.sh
+4337717170927250  FILE    /Users/donte.lightfoot@gmail.com/rpo.py
+4337717170927251  FILE    /Users/donte.lightfoot@gmail.com/SBC_002674258.pdf
+4337717170927252  FILE    /Users/donte.lightfoot@gmail.com/protein_circuit_cirq_1768671443989.py
+4337717170927253  FILE               /Users/donte.lightfoot@gmail.com/protein_cymatics_proof_1768506430074.json
+4337717170927254  FILE               /Users/donte.lightfoot@gmail.com/protein_cymatics_proof_1768492502753.json
+4337717170927255  FILE               /Users/donte.lightfoot@gmail.com/protein_cymatics_proof_1768510874677.json
+4337717170927256  FILE               /Users/donte.lightfoot@gmail.com/Qiskit.docx
+4337717170927260  DIRECTORY          /Users/donte.lightfoot@gmail.com/cirq_rief_stress_n8_L2500_ring_s6
+4337717170927261  FILE               /Users/donte.lightfoot@gmail.com/cirq_rief_stress_n8_L2500_ring_s6.log
+355979782113739   DIRECTORY          /Users/donte.lightfoot@gmail.com/Build Data Pipeline Demo
+4337717170927257  FILE               /Users/donte.lightfoot@gmail.com/scatterbits.png
+4337717170927258  FILE               /Users/donte.lightfoot@gmail.com/Schroedinger.pdf
+4337717170927259  FILE               /Users/donte.lightfoot@gmail.com/qskit1.png
+3724625538303659  FILE               /Users/donte.lightfoot@gmail.com/CODRONE_SETUP.md
+2062255629631061  NOTEBOOK   SQL     /Users/donte.lightfoot@gmail.com/UAV Coordination Full Validation - 1M Points
+1538099320657598  NOTEBOOK   PYTHON  /Users/donte.lightfoot@gmail.com/Palantir Ontology Data Preparation
+4337717170927274  FILE               /Users/donte.lightfoot@gmail.com/Building_a_Self-Aware_Logic_Firewall.m4a
+4337717170927267  FILE               /Users/donte.lightfoot@gmail.com/reifinfo.png
+4337717170927269  FILE               /Users/donte.lightfoot@gmail.com/397044237-N-N-Krasovskii-Stability-of-Motion-Application-pdf.pdf
+1240951248045884  DASHBOARD          /Users/donte.lightfoot@gmail.com/Bike share data analysis 2026-08-05 08:08:19.lvdash.json
+938879716025837   DIRECTORY          /Users/donte.lightfoot@gmail.com/Data Engineering
+4337717170927262  FILE               /Users/donte.lightfoot@gmail.com/CirQliFa.png
+4337717170927263  FILE               /Users/donte.lightfoot@gmail.com/ATreegrowsfromit.png
+4337717170927265  FILE         /Users/donte.lightfoot@gmail.com/protein_circuit_diagram.txt
+1471621812711488  DIRECTORY    /Users/donte.lightfoot@gmail.com/.db_internal
+1705161446151591  DIRECTORY    /Users/donte.lightfoot@gmail.com/Drafts
+1705161446151594  DASHBOARD    /Users/donte.lightfoot@gmail.com/Research Knowledge Graph - Google Drive Analysis.lvdash.json
+1346021998683951  DIRECTORY    /Users/donte.lightfoot@gmail.com/.assistant
+3267549287925833  DIRECTORY    /Users/donte.lightfoot@gmail.com/gdrive_bridge
+4337717170927275  FILE         /Users/donte.lightfoot@gmail.com/cursor_2.3.35_amd64.deb
+308284402447710   DASHBOARD    /Users/donte.lightfoot@gmail.com/rf_telemetry 2026-07-26 17:01:09.lvdash.json
+4337717170927207  FILE         /Users/donte.lightfoot@gmail.com/BAtteryIlus
+4337717170927208  FILE         /Users/donte.lightfoot@gmail.com/cmb_qml_train.py
+4337717170927209  FILE         /Users/donte.lightfoot@gmail.com/cliff.py
+4337717170927210  FILE         /Users/donte.lightfoot@gmail.com/2ndreplit.py
+4337717170927211  FILE         /Users/donte.lightfoot@gmail.com/1stProtein.py
+4337717170927212  FILE         /Users/donte.lightfoot@gmail.com/0.1
+4337717170927213  FILE         /Users/donte.lightfoot@gmail.com/cmb_primal_learner.py
+4337717170927214  FILE         /Users/donte.lightfoot@gmail.com/Cymatics_Analysis_proof.md
+4337717170927215  FILE         /Users/donte.lightfoot@gmail.com/Danielle.tex
+4337717170927216  FILE         /Users/donte.lightfoot@gmail.com/cmb_fullstack_all_scripts.py
+4337717170927217  FILE         /Users/donte.lightfoot@gmail.com/cymatics.png
+4337717170927218  FILE         /Users/donte.lightfoot@gmail.com/Danielleprotein_circuit_cirq_1768532706642.py
+4337717170927219  FILE              /Users/donte.lightfoot@gmail.com/dbit_megacircuit_cirq.py
+4337717170927220  FILE              /Users/donte.lightfoot@gmail.com/danielle_v1.py
+4337717170927221  FILE              /Users/donte.lightfoot@gmail.com/cmb_make_dataset.py
+4337717170927222  FILE              /Users/donte.lightfoot@gmail.com/dbit_cymatics.py
+4337717170927223  FILE              /Users/donte.lightfoot@gmail.com/coverletter.pdf
+4337717170927224  FILE              /Users/donte.lightfoot@gmail.com/Bio.pdf
+4337717170927225  FILE              /Users/donte.lightfoot@gmail.com/cirq_rief_stress_n8_L2500_ring_s6_bitstrings.docx
+4337717170927226  FILE              /Users/donte.lightfoot@gmail.com/1st_Protein.png
+4337717170927268  FILE              /Users/donte.lightfoot@gmail.com/cellular_model_1768682138645.json
+576239225834921   NOTEBOOK  PYTHON  /Users/donte.lightfoot@gmail.com/RF Telemetry Algorithm Validation
+3724625538303660  FILE              /Users/donte.lightfoot@gmail.com/gateway.py
+4337717170927264  FILE              /Users/donte.lightfoot@gmail.com/Dbits.png
+4337717170927266  FILE              /Users/donte.lightfoot@gmail.com/skull.png
+4337717170927270  FILE              /Users/donte.lightfoot@gmail.com/Sovereign_Logic_Deterministic_AI.pdf

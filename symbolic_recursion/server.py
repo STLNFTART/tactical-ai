@@ -352,16 +352,13 @@ async def inference_status() -> Dict[str, Any]:
 async def chat_inference(req: ChatRequest) -> Dict[str, Any]:
     try:
         result = await _chat.chat(req.message, session_id=req.session_id)
+        # Public chat surface: prose only — never raw kernel/Kalman/fatigue dumps
         return {
             "reply": result.reply,
             "tools_used": result.tools_used,
             "model": result.model,
             "session_id": result.session_id,
             "semantic_coherence": result.semantic_coherence,
-            "kernel_state": {
-                k: v for k, v in result.kernel_state.items()
-                if k in ("health", "live_sensors", "coherence_analysis", "benchmark")
-            },
         }
     except ValueError as e:
         raise HTTPException(400, str(e)) from e

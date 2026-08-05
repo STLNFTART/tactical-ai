@@ -1,0 +1,4 @@
+OUTPUT_DIR=/home/dontelightfoot/Amyloid_beta-42_outputs
+DRIVE_CANDIDATES_FOUND=['/mnt/chromeos/GoogleDrive/MyDrive', '/mnt/chromeos/GoogleDrive']
+FAILED_COPY_TO=/mnt/chromeos/GoogleDrive/Amyloid_beta-42_outputs ERROR=[Errno 13] Permission denied: '/mnt/chromeos/GoogleDrive/Amyloid_beta-42_outputs'
+COPIED_TO=['/mnt/chromeos/GoogleDrive/MyDrive/Amyloid_beta-42_outputs']

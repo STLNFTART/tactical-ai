@@ -1,0 +1,14 @@
+{
+  "bitstring_distribution": "/mnt/data/full_spectrum_analysis/charts/01_bitstring_distribution_observed_vs_expected.png",
+  "sampling_residuals": "/mnt/data/full_spectrum_analysis/charts/02_sampling_residuals.png",
+  "raw_statevector": "/mnt/data/full_spectrum_analysis/charts/03_raw_statevector_probability.png",
+  "spectrum": "/mnt/data/full_spectrum_analysis/charts/04_energy_spectrum.png",
+  "ham_coeff": "/mnt/data/full_spectrum_analysis/charts/05_hamiltonian_coefficients.png",
+  "energy_contrib": "/mnt/data/full_spectrum_analysis/charts/06_term_energy_contributions.png",
+  "z_expectations": "/mnt/data/full_spectrum_analysis/charts/07_z_expectations_bit_order.png",
+  "gate_counts": "/mnt/data/full_spectrum_analysis/charts/08_circuit_gate_counts.png",
+  "gate_density": "/mnt/data/full_spectrum_analysis/charts/09_circuit_gate_density.png",
+  "amino_heatmap": "/mnt/data/full_spectrum_analysis/charts/10_amino_feature_heatmap.png",
+  "pairwise_mi": "/mnt/data/full_spectrum_analysis/charts/11_pairwise_mutual_information.png",
+  "exhibit_inventory": "/mnt/data/full_spectrum_analysis/charts/12_exhibit_inventory.png"
+}

@@ -1,0 +1,503 @@
+Full-Spectrum Evidence Analysis | generated from supplied files
+Page 1
+ Full-Spectrum Evidence Analysis
+ Amyloid beta-42 quantum-simulation package + contextual communication evidence
+ Core technical file set: Amyloid beta-42 | 4 qubits | 4 sites | 4096 shots | 48 Trotter steps
+Executive readout. The evidence package shows a reproducible, internally coherent four-qubit quantum simulation
+artifact with a compact Hamiltonian, statevector, measurement samples, circuit definition, and source hashes. It also
+shows contextual communications about IP, protocols, AI/quantum claims, and a GitHub link. The technical files
+support internal consistency of the simulation; the screenshots support that claims and disputes were discussed. The
+package does not by itself prove a full biological Amyloid beta-42 molecular model, external peer review, IP
+ownership, theft, market valuation, or medical validity.
+Metric
+Value
+Interpretation
+Statevector norm
+0.999999985
+Normalized within numerical precision.
+Observed-vs-expected TVD
+0.0288
+Low distance after bit-order reconciliation.
+Chi-square p-value
+0.129
+No significant sampling mismatch at 0.05 level.
+Entropy
+3.854 / 4 bits
+Broad distribution with structure, not a single-state collapse.
+Energy spectrum
+-2.1907 to 1.0606
+Hamiltonian has a nontrivial energy spread.
+State energy
+-0.2208
+Not presented as a ground-state solution.
+Circuit complexity
+674 moments / 1013 ops
+Simulated circuit is nontrivial for a 4-qubit toy/truncated model.
+
+
+Full-Spectrum Evidence Analysis | generated from supplied files
+Page 2
+1. What the evidence shows
+The cleanest reading is a tiered evidence story: file-level reproducibility is strong, internal simulation consistency is
+strong, the biological/peer-review/IP conclusions remain unproven without external corroboration.
+domain
+finding
+strength
+Context / communications
+Conversation evidence documents an IP dispute and audit/legal language.
+Moderate for showing the conversation occurred;
+weak for proving underlying IP ownership or theft.
+Context / communications
+The gray-bubble party described Beacon Standard as a protocol/data framework, not
+a coin.
+Moderate for stated project description.
+Context / communications
+The green-bubble party described separate advanced
+math/AI/quantum/control-system claims and offered math support.
+Moderate for showing claims were made; weak
+for verifying claims.
+Context / communications
+A GitHub link was shared as evidence of work.
+Moderate for link sharing; weak for technical
+authorship without repo metadata.
+Technical package
+The Amyloid beta-42 package is reproducible at the file level and has an input hash.
+Strong for file-level reproducibility metadata; not a
+third-party audit.
+Technical package
+The simulation is a 4-qubit, 4-site truncated model, not a full biological Aβ42 molecular
+simulation.
+Strong.
+Technical package
+The quantum model uses a compact Hamiltonian with one primary two-qubit coupling
+block and local Z terms.
+Strong.
+Technical package
+Sample counts are statistically consistent with the statevector distribution after
+bit-order reconciliation.
+Strong for internal sampling consistency; not
+proof of physical validity.
+Technical package
+There is an endian/qubit-label convention issue that must be clarified before peer
+presentation.
+Strong observation; requires convention
+documentation.
+Technical package
+The simulated state is not a demonstrated ground-state solution.
+Strong.
+Peer-shareable claim: This package demonstrates a four-qubit Hamiltonian/circuit simulation workflow for an
+Amyloid beta-42-labeled, four-site feature encoding. The observed 4,096-shot measurement samples are consistent
+with the saved statevector after a four-bit endian reconciliation. It should be framed as a reproducible prototype or
+proof-of-concept, not as a complete biological, clinical, valuation, or ownership proof.
+
+
+Full-Spectrum Evidence Analysis | generated from supplied files
+Page 3
+2. Technical package inventory and scope
+Item
+Value
+base_name
+Amyloid beta-42
+n_qubits
+4
+n_sites_used
+4
+organelle_used
+nucleus
+dt
+0.05
+trotter_steps
+48
+shots
+4096
+runtime_sec
+1.097
+Model-scope warning: the files use four sites/qubits. The amino-feature table contains four residues (A, E, F, K), and
+the resonance table contains one edge between sites 0 and 1. That is a truncated representation of an Amyloid
+beta-42-labeled problem, not a full all-residue molecular simulation.
+Amino feature encoding
+POSITI
+ON
+AA
+NAME
+CHARGE
+HYDRO
+SIZE
+FLEX
+ELECTRONE
+G
+ONSITE_EP
+S
+1
+A
+Alanine
+0.000
+1.800
+89.100
+0.360
+2.550
+-0.376
+2
+E
+Glutamate
+-1.000
+-3.500
+147.100
+0.460
+2.150
+-0.791
+3
+F
+Phenylalanine
+0.000
+2.800
+165.200
+0.300
+2.200
+-0.948
+4
+K
+Lysine
+1.000
+-3.900
+146.200
+0.530
+2.200
+0.997
+
+
+Full-Spectrum Evidence Analysis | generated from supplied files
+Page 4
+3. Hamiltonian and energy spectrum
+The qubit Hamiltonian is compact: an identity offset, X/Y coupling between qubits 0 and 1, Z and ZZ terms on 0/1, and
+local Z fields on qubits 2 and 3. The fermion Hamiltonian likewise shows four-mode structure with a 0-1
+hopping/interaction pair and separate number terms on modes 2 and 3.
+term
+coefficient
+I
+-0.527123
+X0 X1
+0.303424
+Y0 Y1
+0.303424
+Z0
+0.152166
+Z0 Z1
+0.037928
+Z1
+0.362082
+Z2
+0.479216
+Z3
+-0.504269
+
+
+Full-Spectrum Evidence Analysis | generated from supplied files
+Page 5
+The Hamiltonian eigenvalues range from -2.190665 to 1.060563, with mean -0.527123. The saved state's energy
+expectation is -0.220822, about 60.6% through the spectrum above the ground energy. That supports a
+Hamiltonian-evolution/sample-distribution interpretation, not a ground-state convergence claim.
+
+
+Full-Spectrum Evidence Analysis | generated from supplied files
+Page 6
+4. Measurement distribution and statevector consistency
+The sample file contains 4,096 measurement shots over 16 possible four-bit states. Direct raw comparison to the
+statevector is misleading because the statevector index and the sample integer use opposite bit order. After four-bit
+reversal, observed samples and statevector probabilities align.
+Statistic
+Value
+Readout
+Total variation distance
+0.0288
+Small absolute distribution distance.
+Hellinger distance
+0.0251
+Small probabilistic distance.
+KL divergence
+0.0025 nats
+Observed samples close to expected distribution.
+Chi-square statistic
+21.25
+15 degrees of freedom.
+Chi-square p-value
+0.129
+Consistent with shot noise under standard test.
+Important: this is internal simulation consistency. It is not an external validation of the biological model.
+
+
+Full-Spectrum Evidence Analysis | generated from supplied files
+Page 7
+5. Bit-order / qubit-label reconciliation
+This is the main technical caution. The saved statevector and Z-expectation file agree with each other. The sample
+CSV agrees with the statevector only after reversing bit order. Before peer review, the package should document one
+canonical convention: which displayed bit maps to q(0), q(1), q(2), and q(3), and whether the sample integer is
+little-endian or presentation-endian.
+bit_or_qubit_label
+sample_Z
+statevector_expected_Z_after_bit_rever
+sal
+raw_statevector_Z_no_reversal
+0
+-0.291016
+-0.308870
+0.000001
+1
+0.305664
+0.308872
+0.000001
+2
+0.007324
+0.000001
+0.308872
+3
+0.011230
+0.000001
+-0.308870
+The practical implication: do not attach biological meaning to a specific qubit's sign/polarization until the endian
+convention is locked down in the README and code.
+
+
+Full-Spectrum Evidence Analysis | generated from supplied files
+Page 8
+6. Circuit architecture and complexity
+The parsed circuit contains 674 moments and 1013 gate operations across four qubits. Gate families are dominated
+by Rz rotations and CNOTs, with H/Rx basis changes and a final measurement.
+gate
+count
+Rz
+336
+CNOT
+288
+H
+196
+Rx
+192
+Measurement
+1
+Interpretation: this is a nontrivial simulated circuit for a four-qubit prototype. The depth/gate count do not by
+themselves establish physical realism; they do establish that the package includes a concrete executable circuit
+
+
+Full-Spectrum Evidence Analysis | generated from supplied files
+Page 9
+artifact rather than only narrative claims.
+
+
+Full-Spectrum Evidence Analysis | generated from supplied files
+Page 10
+7. State structure
+The measured distribution is broad, with entropy around 3.85 bits out of a maximum 4 bits. That means the circuit
+produces structured bias while still spreading probability across most computational states.
+Top observed states
+sample_int_little_en
+dian
+bitstring_q3q2q1q0
+sample_count
+sample_probability
+statevector_expected_probabi
+lity
+13
+1101
+413
+0.1008
+0.1011
+9
+1001
+403
+0.0984
+0.1011
+5
+101
+396
+0.0967
+0.1011
+1
+1
+392
+0.0957
+0.1011
+3
+11
+299
+0.0730
+0.0625
+12
+1100
+283
+0.0691
+0.0625
+
+
+Full-Spectrum Evidence Analysis | generated from supplied files
+Page 11
+sample_int_little_en
+dian
+bitstring_q3q2q1q0
+sample_count
+sample_probability
+statevector_expected_probabi
+lity
+8
+1000
+271
+0.0662
+0.0625
+7
+111
+266
+0.0649
+0.0625
+
+
+Full-Spectrum Evidence Analysis | generated from supplied files
+Page 12
+8. Contextual communication evidence
+The screenshot evidence is useful context but must be separated from technical validation. It documents what was
+said in messages, including IP/legal concerns, protocol descriptions, claims about validation/peer review, GitHub
+sharing, and a spreadsheet screenshot. It does not independently prove the truth of those statements.
+exhibit
+filename
+visible_date
+summary
+Exhibit A
+91566.jpg
+Undated section immediately
+above Thursday, November 27,
+2025; dated section Thursday,
+November 27, 2025
+Shows an exchange about alleged theft of a ChatGPT build/IP and a legal-matter response,
+followed by Thanksgiving messages and a token-launch/Hedera HashGraph discussion.
+Exhibit B
+91569.jpg
+Saturday, November 29, 2025
+Shows the gray-bubble party discussing a protocol called Beacon Standard, asking for investment
+feedback, and stating that it is not a coin.
+Exhibit C
+91570.jpg
+Continuation of November 29,
+2025 thread
+Shows the gray-bubble party describing the project as macro data for assessing tokens with 45
+sub-metrics, built in chat and tested on Grok, with live-data APIs still missing.
+Exhibit D
+91571.jpg
+Sunday, December 14, 2025
+Shows the gray-bubble party discussing Coingecko and protocol confirmation, while the
+green-bubble party offers math for tokenization logic. A Beacon Standard 7.0 Bitcoin cycle map
+image is attached.
+Exhibit E
+91573.jpg
+Apparent continuation of
+December 14, 2025 thread
+Shows the gray-bubble party saying they struggle maintaining protocol integrity without
+reprompting and are meeting with an AI person; the green-bubble party advises filing with USPTO
+and states validation claims.
+Exhibit F
+91575.jpg
+December 14, 2025 overlay
+visible
+Shows the green-bubble party making claims about control systems, Google AI valuation of IP,
+peer-reviewed papers, GPT/Primal Logic, and Planck Theory; the gray-bubble party says this is a
+lane they cannot understand.
+Exhibit G
+91576.jpg
+Saturday, December 20, 2025
+and Monday, December 22, 2025
+Shows the green-bubble party sharing a GitHub link for MotorHandPro and the gray-bubble party
+saying they are not on GitHub and asking whether they need to sign up.
+Exhibit H
+91562.jpg
+Date not visible in screenshot
+Shows a dispute over audit/legal entitlement, investment/loan claims, and whether a loan
+agreement existed.
+Exhibit I
+91563.jpg
+Date not visible in screenshot
+Shows escalation of the same dispute, including offensive language, the gray-bubble party saying
+they do not know what the green-bubble party is talking about, and claiming to be watching football
+by themselves.
+Exhibit J
+91120(2).jpg
+Date not visible; device status
+bar shows 12:14
+Shows a spreadsheet with visible columns H, I, and J. Column J displays “Donte Lightfoot”
+repeatedly on visible rows. Column H displays repeated values ending in “ibm_fez” and
+“ibm_torino”; column I displays numeric values.
+
+
+Full-Spectrum Evidence Analysis | generated from supplied files
+Page 13
+9. Peer-ready wording
+Claims that are supported
+ The package contains a reproducible four-qubit quantum simulation artifact for an Amyloid beta-42-labeled, four-site feature mapping.
+ The files include a statevector, 4,096 shot samples, Hamiltonians, a circuit, amino features, resonance edges, metadata, and hashes.
+ The measurement samples are consistent with the saved statevector after bit-order reconciliation.
+ The Hamiltonian and circuit are concrete enough for another technical peer to inspect and attempt reproduction.
+Claims that should not be made from this evidence alone
+ Do not claim this is a full Amyloid beta-42 molecular/clinical model; only four sites are encoded.
+ Do not claim peer review, Google valuation, IP ownership, or theft solely from screenshots or metadata.
+ Do not claim ground-state solving; the saved state energy is not at the Hamiltonian ground state.
+ Do not attach biological meaning to a specific qubit until the endian convention is documented and reproducible.
+High-value next steps
+ Add a README that states basis ordering, bitstring convention, qubit-to-feature mapping, and exact software versions.
+ Include the code that produced the statevector, samples, Hamiltonians, and CSVs.
+ Add a reproducibility script that regenerates all files from the input hash and checks exact or tolerance-based outputs.
+ Extend beyond four sites only after the four-site prototype is documented, tested, and peer-readable.
+ Separate legal/IP evidence from technical evidence, using a neutral exhibit index and chain-of-custody hashes.
+
+
+Full-Spectrum Evidence Analysis | generated from supplied files
+Page 14
+Appendix A. Source file hash manifest
+filename
+size_bytes
+sha256_short
+Amyloid_beta-42_summary.json
+1,281
+8857e2da7535c847...41a1d145
+Amyloid_beta-42_statevector.npy
+384
+6c058994bacaf1b9...fff7b58d
+Amyloid_beta-42_samples.csv
+33,043
+14c3da7782c0272b...66066996
+Amyloid_beta-42_sim_expectations.csv
+116
+e40d88de7299adf9...51ca18fd
+Amyloid_beta-42_circuit.txt
+70,018
+623e87ec870bddd0...e09a5137
+Amyloid_beta-42_circuit.json
+40,320
+a2140a232ab1d29a...9292e8ec
+Amyloid_beta-42_resonance_edges.csv
+19
+6a86ffeb36f2e6c8...5258ad5f
+Amyloid_beta-42_qubit_hamiltonian.txt
+255
+2242308cac2f9add...67657710
+Amyloid_beta-42_fermion_hamiltonian.txt
+233
+d197a7b82c4d0311...7a57f306
+Amyloid_beta-42_amino_features.csv
+297
+f7633a549dcb536e...9a8f324d
+Amyloid_beta-42_notes.txt
+370
+9c99a8a873e689d3...0975b149
+evidence_source_manifest.csv
+4,134
+ef27d390d4328391...10b67d5a
+evidence_transcriptions.csv
+13,281
+35029e77345c2284...86b08126
+evidence_bundle_file_manifest.csv
+1,539
+abca3e48d6dcdbbb...0519a96f
+evidence_bundle_texts_and_spreadsheet.pdf
+1,732,815
+9aabc471d06a5626...b36b5ba0
+evidence_bundle_texts_and_spreadsheet.docx
+1,387,657
+42ec246f6a240912...993a1d09
+Full SHA-256 values are included in tables/source_file_hash_manifest.csv in the accompanying package.

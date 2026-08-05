@@ -133,8 +133,15 @@ async def hf_chat_completion(
     }
 
     errors: List[str] = []
-    async with httpx.AsyncClient(timeout=120.0) as client:
-        for model_id in _model_candidates(model):
+    # Prefer cached model first; short timeout so chat never hangs for minutes
+    candidates = _model_candidates(model)
+    if _cached_model and _cached_model in candidates:
+        candidates = [_cached_model] + [c for c in candidates if c != _cached_model]
+    # Cap retries — one primary + one fallback max for interactive chat
+    candidates = candidates[:2]
+
+    async with httpx.AsyncClient(timeout=35.0) as client:
+        for model_id in candidates:
             try:
                 resp = await client.post(
                     HF_ROUTER_URL,
@@ -156,13 +163,7 @@ async def hf_chat_completion(
             except Exception as e:
                 errors.append(f"{model_id}: {e}")
 
-    discovered = await discover_working_model(token)
-    if discovered and discovered not in _model_candidates(model):
-        return await hf_chat_completion(
-            messages, model=discovered, max_tokens=max_tokens, temperature=temperature, token=token
-        )
-
-    raise RuntimeError("HF chat failed: " + "; ".join(errors[-3:]))
+    raise RuntimeError("HF chat failed: " + "; ".join(errors[-3:] if errors else ["no candidates"]))
 
 
 async def hf_text_generation(

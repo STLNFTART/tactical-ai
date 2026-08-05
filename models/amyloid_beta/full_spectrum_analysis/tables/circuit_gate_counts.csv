@@ -1,0 +1,6 @@
+gate,count
+Rz,336
+CNOT,288
+H,196
+Rx,192
+Measurement,1

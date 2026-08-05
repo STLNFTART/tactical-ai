@@ -1,0 +1,55 @@
+{
+  "dataset": "Amyloid beta-42",
+  "technical_scope": {
+    "n_qubits": 4,
+    "n_sites_used": 4,
+    "shots": 4096,
+    "trotter_steps": 48,
+    "dt": 0.05,
+    "organelle_used": "nucleus",
+    "runtime_sec": 1.096846103668213,
+    "statevector_norm": 0.9999999851880361
+  },
+  "sampling_consistency_after_bit_reversal": {
+    "total_variation_distance": 0.028842526588408454,
+    "kl_divergence_nats": 0.002542122595431343,
+    "hellinger_distance": 0.02509324813095195,
+    "chi_square_statistic": 21.246338208330016,
+    "chi_square_p_value": 0.12914165059587032,
+    "sample_entropy_bits": 3.8539576589851556,
+    "state_expected_entropy_bits": 3.8519130697337856,
+    "effective_states_sample": 14.459619252858195,
+    "effective_states_expected": 14.439141575939471
+  },
+  "spectrum_analysis": {
+    "eigen_min": -2.190665176763032,
+    "eigen_max": 1.060563040755342,
+    "eigen_mean": -0.5271230478827224,
+    "eigen_std": 0.9076145323987787,
+    "state_energy_expectation": -0.22082216731503188,
+    "state_energy_normalized_span": 0.605876572685371
+  },
+  "circuit_stats": {
+    "moments": 674,
+    "gate_operations": 1013,
+    "gate_counts": {
+      "Rz": 336,
+      "CNOT": 288,
+      "H": 196,
+      "Rx": 192,
+      "Measurement": 1
+    }
+  },
+  "key_findings": [
+    "Conversation evidence documents an IP dispute and audit/legal language.",
+    "The gray-bubble party described Beacon Standard as a protocol/data framework, not a coin.",
+    "The green-bubble party described separate advanced math/AI/quantum/control-system claims and offered math support.",
+    "A GitHub link was shared as evidence of work.",
+    "The Amyloid beta-42 package is reproducible at the file level and has an input hash.",
+    "The simulation is a 4-qubit, 4-site truncated model, not a full biological A\u03b242 molecular simulation.",
+    "The quantum model uses a compact Hamiltonian with one primary two-qubit coupling block and local Z terms.",
+    "Sample counts are statistically consistent with the statevector distribution after bit-order reconciliation.",
+    "There is an endian/qubit-label convention issue that must be clarified before peer presentation.",
+    "The simulated state is not a demonstrated ground-state solution."
+  ]
+}

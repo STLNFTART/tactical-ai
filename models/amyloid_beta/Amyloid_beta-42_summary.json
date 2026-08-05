@@ -1,0 +1,92 @@
+{
+  "base_name": "Amyloid beta-42",
+  "cellType": "Amyloid beta-42",
+  "dt": 0.05,
+  "global_scale": 1.0114138698966013,
+  "input_json": "/home/dontelightfoot/cellular_model_1769053197320.json",
+  "input_sha256": "0a9d54d127e8bb397b92b282a5452599f07801022f033765c2c1ad0d0d364fbf",
+  "n_qubits": 4,
+  "n_sites_used": 4,
+  "organelle_used": "nucleus",
+  "pattern_stats": {
+    "pattern_max": 0.23,
+    "pattern_mean": 0.146,
+    "pattern_min": 0.07,
+    "pattern_std": 0.057131427428342804
+  },
+  "runtime_sec": 1.096846103668213,
+  "shots": 4096,
+  "spectrum": {
+    "eig_max": 1.060563040755342,
+    "eig_mean": -0.5271230478827224,
+    "eig_min": -2.190665176763032,
+    "eig_std": 0.9076145323987787
+  },
+  "top_bitstrings_int_count": [
+    [
+      13,
+      413
+    ],
+    [
+      9,
+      403
+    ],
+    [
+      5,
+      396
+    ],
+    [
+      1,
+      392
+    ],
+    [
+      3,
+      299
+    ],
+    [
+      12,
+      283
+    ],
+    [
+      8,
+      271
+    ],
+    [
+      7,
+      266
+    ],
+    [
+      4,
+      264
+    ],
+    [
+      0,
+      252
+    ],
+    [
+      11,
+      240
+    ],
+    [
+      15,
+      235
+    ],
+    [
+      2,
+      113
+    ],
+    [
+      10,
+      93
+    ],
+    [
+      6,
+      89
+    ],
+    [
+      14,
+      87
+    ]
+  ],
+  "trotter_steps": 48
+}

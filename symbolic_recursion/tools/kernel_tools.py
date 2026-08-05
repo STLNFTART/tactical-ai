@@ -17,6 +17,23 @@ from ..integrations.gateway_client import GatewayClient
 from ..integrations.primal_bridge import PrimalBridge
 from ..integrations.primallang_bridge import PrimalLangBridge
 from ..kernel import SymbolicRecursionKernel, run_worked_examples
+from ..equations import LambdaLightfootProtocol, LambdaMode, get_equation, list_equations
+from ..equations.catalog import catalog_stats
+from ..equations.lambda_protocol import MeshGraph, sha512_hex
+from ..verification import PrimalVerificationAgent, calculate_semantic_fatigue
+from ..verification.kalman import KalmanParams, PrimalKalmanFilter
+from ..dbits import (
+    DbitParams,
+    apply_gate,
+    continuous_offset_series,
+    list_gates,
+    list_spine,
+    multi_dbit_trajectory,
+    run_all_proofs,
+    run_proof,
+    spine_summary,
+    trajectory,
+)
 
 TOOL_NAMES = [
     "health",
@@ -34,6 +51,17 @@ TOOL_NAMES = [
     "primallang_fuse_q",
     "proximity_survey",
     "wifi_survey",
+    "lambda_protocol",
+    "equation_catalog",
+    "verify_claims",
+    "semantic_fatigue",
+    "primal_kalman",
+    "dbits_proofs",
+    "dbits_simulate",
+    "dbits_gate",
+    "dbits_spine",
+    "dbits_offset",
+    "amyloid_beta",
 ]
 
 
@@ -57,6 +85,7 @@ class KernelToolRunner:
         self._primallang = PrimalLangBridge()
         self._atlas = AtlasBridge()
         self._gateway = GatewayClient()
+        self._verifier = PrimalVerificationAgent()
 
     def detect_tools(self, message: str) -> List[str]:
         m = message.lower()
@@ -116,6 +145,70 @@ class KernelToolRunner:
                 tools.append("primallang_fuse_q")
             else:
                 tools.append("primallang_run")
+        if any(
+            w in m
+            for w in (
+                "lambda",
+                "lightfoot-lambda",
+                "lightfoot lambda",
+                "llp",
+                "command sovereignty",
+                "mesh resilience",
+                "sha-512",
+                "sha512",
+                "guardian mode",
+                "blacksite",
+                "harmonic profile",
+                "rie",
+            )
+        ):
+            tools.append("lambda_protocol")
+        if any(w in m for w in ("equation", "catalog", "latex", "paper formula", "encode", "protocol math")):
+            tools.append("equation_catalog")
+        if any(
+            w in m
+            for w in (
+                "verify",
+                "verification",
+                "hallucination",
+                "fact check",
+                "fact-check",
+                "true or false",
+                "is this true",
+                "claim",
+                "suspect",
+            )
+        ):
+            tools.append("verify_claims")
+        if any(w in m for w in ("fatigue", "redundancy", "collapse", "srec", "lexical", "repetition")):
+            tools.append("semantic_fatigue")
+        if any(w in m for w in ("kalman", "innovation", "x_k", "coherence filter")):
+            tools.append("primal_kalman")
+        if any(
+            w in m
+            for w in (
+                "dbit",
+                "dbits",
+                "dynamic quantum",
+                "lyapunov",
+                "stability box",
+                "gate family",
+                "c_pl",
+                "non-markov",
+                "nonmarkov",
+            )
+        ):
+            tools.append("dbits_proofs")
+            if any(w in m for w in ("simulat", "trajectory", "scale", "multi")):
+                tools.append("dbits_simulate")
+            if "gate" in m:
+                tools.append("dbits_gate")
+            if "spine" in m or "ontology" in m:
+                tools.append("dbits_spine")
+            if "offset" in m or "attractor" in m or "d0" in m:
+                tools.append("dbits_offset")
+        if any(w in m for w in ("amyloid", "abeta", "aβ", "beta-42", "beta42", "aβ42")):
+            tools.append("amyloid_beta")
         return list(dict.fromkeys(tools))
 
     async def run(
@@ -128,6 +221,22 @@ class KernelToolRunner:
         category: str = "",
         hours: int = 12,
         device_id: str = "default",
+        eq_id: str = "",
+        family: str = "",
+        mode: str = "guardian",
+        message: str = "authorize hold relay",
+        biometric_ok: bool = True,
+        timestamp_ok: bool = True,
+        n_points: int = 200,
+        text: str = "",
+        scores: Optional[List[float]] = None,
+        gate: str = "F9_pl_kernel",
+        steps: int = 150,
+        n_agents: int = 32,
+        proof: str = "",
+        x0: float = 0.5,
+        m0: float = 0.2,
+        t_end: float = 4.0,
     ) -> Dict[str, Any]:
         if name == "health":
             from ..inference.huggingface_client import load_hf_token
@@ -277,5 +386,196 @@ class KernelToolRunner:
                     for n in networks[:20]
                 ],
                 "scanned_at": STORE._wifi_scanned_at,
+            }
+        if name == "lambda_protocol":
+            # Live environmental Θ from public sensors when available
+            dt_dev = dp_dev = dem_dev = dw_dev = 0.0
+            try:
+                snap = await self._feed.fetch_current()
+                dt_dev, dp_dev, dem_dev, dw_dev = snap.dt_dev, snap.dp_dev, snap.dem_dev, snap.dw_dev
+            except Exception:
+                pass
+            mode_s = mode if mode in ("guardian", "override", "blacksite") else "guardian"
+            proto = LambdaLightfootProtocol(mode=LambdaMode(mode_s))
+            msg = message or "authorize hold relay"
+            mesh = MeshGraph()
+            mesh.add_edge("alpha", "beta", 0.9)
+            mesh.add_edge("beta", "gamma", 0.6)
+            mesh.add_edge("alpha", "gamma", 0.3)
+            st = proto.evaluate(
+                message=msg,
+                trusted_hash=sha512_hex(msg),
+                biometric_ok=biometric_ok,
+                timestamp_ok=timestamp_ok,
+                mesh=mesh,
+                dt_dev=dt_dev,
+                dp_dev=dp_dev,
+                dem_dev=dem_dev,
+                dw_dev=dw_dev,
+            )
+            return {
+                "protocol": "Lightfoot-Lambda Protocol (LLP)",
+                "master": "L = Φ(S, C, M, H, Θ)",
+                "entry_point": "lambda_protocol",
+                "state": {
+                    "mode": st.mode.value,
+                    "S": st.S,
+                    "C": st.C,
+                    "M": st.M,
+                    "H": st.H,
+                    "Theta": st.theta,
+                    "Dx": st.dx,
+                    "L_score": st.L_score,
+                    "stable": st.stable,
+                    "stealth": st.stealth,
+                },
+                "phi": proto.master_phi(st),
+                "diagnosis": proto.diagnose(),
+                "rie": st.rie,
+                "notes": st.notes,
+                "equations": ["L01", "L02", "L08", "L10", "L15", "L17", "L19", "L20", "L22"],
+                "catalog_stats": catalog_stats(),
+            }
+        if name == "equation_catalog":
+            rows = list_equations(family=family or None)
+            detail = None
+            if eq_id:
+                try:
+                    eq = get_equation(eq_id)
+                    detail = {
+                        "id": eq.id,
+                        "name": eq.name,
+                        "latex": eq.latex,
+                        "family": eq.family,
+                        "description": eq.description,
+                        "source": eq.source,
+                        "callable": eq.eval is not None,
+                    }
+                except KeyError as e:
+                    detail = {"error": str(e)}
+            return {
+                "stats": catalog_stats(),
+                "equations": rows,
+                "detail": detail,
+                "paper_note": (
+                    "RELEASE STACK: (1) DBITS Dynamic Quantum Bits D01–D24 + 6 proof certificates; "
+                    "(2) Lightfoot-Lambda L=Φ(S,C,M,H,Θ); "
+                    "(3) Primal Verification Agent; (4) SRC Dx/O(f). "
+                    "Paper: Dynamic Quantum Bits (dbits) — Donte Lightfoot 2025."
+                ),
+            }
+        if name == "dbits_proofs":
+            if proof and proof.strip():
+                return {"single": run_proof(proof.strip()), "paper": "DBITS Donte Lightfoot 2025"}
+            return run_all_proofs()
+        if name == "dbits_simulate":
+            p = DbitParams()
+            x, m = trajectory(p, int(steps), x0=float(x0), m0=float(m0))
+            scale = multi_dbit_trajectory(n_agents=int(n_agents), steps=min(int(steps), 300))
+            return {
+                "paper": "DBITS discrete PL + multi-dbit scale",
+                "params": {"delta": p.delta, "lam": p.lam, "kappa": p.kappa, "a_c": p.a_c},
+                "rho": p.rho(),
+                "in_stability_box": p.in_stability_box(),
+                "single_dbit": {
+                    "steps": int(steps),
+                    "x_final": float(x[-1]),
+                    "m_final": float(m[-1]),
+                    "x_series": x[:: max(1, len(x) // 40)].tolist(),
+                    "m_series": m[:: max(1, len(m) // 40)].tolist(),
+                },
+                "multi_dbit": scale,
+                "equations": ["D02", "D03", "D04", "D05", "D21"],
+                "mu": 0.16905,
+                "D0": 149.9992314,
+            }
+        if name == "dbits_gate":
+            return apply_gate(gate or "F9_pl_kernel", x=float(x0), m=float(m0))
+        if name == "dbits_spine":
+            return {
+                "summary": spine_summary(),
+                "nodes": list_spine(),
+                "gates": list_gates(),
+            }
+        if name == "dbits_offset":
+            return continuous_offset_series(
+                t_end=float(t_end),
+                n_points=min(int(n_points), 100),
+                x0=float(x0) if x0 != 0.5 else 150.0,
+            )
+        if name == "amyloid_beta":
+            from ..models.amyloid_beta import (
+                AmyloidBeta42Model,
+                package_inventory,
+                verify_package_integrity,
+            )
+
+            inv = package_inventory()
+            integrity = verify_package_integrity()
+            model = AmyloidBeta42Model()
+            run = model.run(use_package=True)
+            # Full circuit is embedded on the model object itself.
+            full_circuit = model.full_circuit
+            return {
+                "model": "Amyloid beta-42",
+                "source": (
+                    "Peer-review package "
+                    "Amyloid_beta42_full_spectrum_peer_review_package "
+                    "(statevector + samples + full circuit embedded in model)"
+                ),
+                "inventory": inv,
+                "integrity": {
+                    "matched": integrity.get("matched"),
+                    "checked": integrity.get("checked"),
+                    "all_core_match": integrity.get("all_core_match"),
+                },
+                "circuit_embedded_in_model": True,
+                "circuit_sha256": model.circuit_sha256,
+                "circuit_moments": model.circuit_moments,
+                "full_circuit": full_circuit,
+                "run": run,
+                "note": (
+                    "4-qubit truncated Aβ42-labeled quantum prototype. "
+                    "The full circuit is embedded in AmyloidBeta42Model "
+                    "(model.full_circuit). Not a full biological model."
+                ),
+            }
+        if name == "verify_claims":
+            payload = text or message or code or ""
+            if not payload.strip():
+                payload = (
+                    "Hamlet was written by William Shakespeare around 1601. "
+                    "Captain John Vance stepped on the sun in 1984."
+                )
+            report = self._verifier.verify_text(payload)
+            return report.to_dict()
+        if name == "semantic_fatigue":
+            payload = text or message or code or "test input with repeated repeated repeated words words words"
+            st = calculate_semantic_fatigue(payload, [], None)
+            return {
+                "agent": "primal-verification-agent",
+                "lexical_diversity": st.lexical_diversity,
+                "redundancy_score": st.redundancy_score,
+                "cumulative_fatigue": st.cumulative_fatigue,
+                "beta_intent": st.beta_intent,
+                "echo_integrand": st.echo_integrand,
+                "wave_integrator": st.wave_integrator,
+                "is_collapsed": st.is_collapsed,
+                "collapse_factor": st.collapse_factor,
+                "top_repeated_words": st.top_repeated_words,
+            }
+        if name == "primal_kalman":
+            z = scores if scores is not None else [0.95, 0.9, 0.2, 0.85]
+            kf = PrimalKalmanFilter(KalmanParams())
+            steps = kf.observe_sequence([float(x) for x in z])
+            return {
+                "agent": "primal-verification-agent",
+                "observations": list(z),
+                "final_xk": kf.xk,
+                "final_yk": kf.yk,
+                "steps": [
+                    {"zk": s.zk, "xk": s.xk, "yk": s.yk, "innovation": s.innovation} for s in steps
+                ],
+                "status_last": kf.status_from_zk(steps[-1].zk) if steps else "UNVERIFIED",
             }
         return {"error": f"Unknown tool: {name}"}

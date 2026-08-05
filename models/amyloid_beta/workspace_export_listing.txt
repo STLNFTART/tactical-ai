@@ -1,0 +1,84 @@
+ID                Type       Language  Path
+1756389163216229  DIRECTORY            /Shared/donte_lightfoot_export/fermionic_msrief_rpo_1773628840
+1756389163216232  DIRECTORY            /Shared/donte_lightfoot_export/lb_v2_outputs_1765879441
+1756389163216235  DIRECTORY            /Shared/donte_lightfoot_export/msrief_noise_1769831435_p2_quantum_msrief_rpo_bundle
+1756389163216236  DIRECTORY            /Shared/donte_lightfoot_export/msrief_noise_1769392752_p2_quantum_msrief_rpo_bundle
+1756389163216237  DIRECTORY            /Shared/donte_lightfoot_export/fermionic_msrief_rpo_1771024053
+1756389163216251  DIRECTORY            /Shared/donte_lightfoot_export/quantum_core_1781809789
+1756389163216253  DIRECTORY            /Shared/donte_lightfoot_export/primal_hand
+1756389163216191  NOTEBOOK   PYTHON    /Shared/donte_lightfoot_export/startup
+1756389163216192  NOTEBOOK   PYTHON    /Shared/donte_lightfoot_export/quantum_best_bundle
+1756389163216194  NOTEBOOK   PYTHON    /Shared/donte_lightfoot_export/run_10x
+1756389163216195  NOTEBOOK   PYTHON    /Shared/donte_lightfoot_export/run_attack
+1756389163216196  NOTEBOOK   PYTHON    /Shared/donte_lightfoot_export/fermionic_msrief_rpo_bundle
+1756389163216197  NOTEBOOK   PYTHON    /Shared/donte_lightfoot_export/rpo_demo
+1756389163216316  DIRECTORY            /Shared/donte_lightfoot_export/quantum_core_1780355171
+1756389163216318  DIRECTORY            /Shared/donte_lightfoot_export/fermionic_msrief_rpo_1772788215
+1756389163216207  NOTEBOOK   PYTHON    /Shared/donte_lightfoot_export/quantum_xray_profiler
+1756389163216208  FILE                 /Shared/donte_lightfoot_export/0]
+1756389163216209  NOTEBOOK   PYTHON    /Shared/donte_lightfoot_export/rief_cirq_maxdump
+1756389163216210  NOTEBOOK   PYTHON    /Shared/donte_lightfoot_export/lb_test_harness
+1756389163216211  NOTEBOOK   PYTHON    /Shared/donte_lightfoot_export/rief_cirq2_demo
+1756389163216212  NOTEBOOK   PYTHON  /Shared/donte_lightfoot_export/full_test
+1756389163216213  DIRECTORY          /Shared/donte_lightfoot_export/msrief_noise_1766030076_p10_quantum_msrief_rpo_bundle
+1756389163216214  DIRECTORY          /Shared/donte_lightfoot_export/msrief_noise_1766030078_p2_quantum_msrief_rpo_best_param_bundle
+1756389163216215  DIRECTORY          /Shared/donte_lightfoot_export/quantum_core_1769831421
+1756389163216295  DIRECTORY          /Shared/donte_lightfoot_export/fermionic_msrief_rpo_1769392704
+1756389163216298  DIRECTORY          /Shared/donte_lightfoot_export/quantum_best_1771024112
+1756389163216300  DIRECTORY          /Shared/donte_lightfoot_export/quantum_core_1771024038
+1756389163216302  DIRECTORY          /Shared/donte_lightfoot_export/msrief_noise_1769392341_p2_quantum_msrief_rpo_bundle
+1756389163216303  DIRECTORY          /Shared/donte_lightfoot_export/quantum_core_1769392760
+1756389163216170  NOTEBOOK   PYTHON  /Shared/donte_lightfoot_export/quantum_extract
+1756389163216171  NOTEBOOK   PYTHON  /Shared/donte_lightfoot_export/setup_gcp_ssh_donte_lightfoot
+1756389163216172  NOTEBOOK   PYTHON  /Shared/donte_lightfoot_export/build
+1756389163216173  NOTEBOOK   PYTHON  /Shared/donte_lightfoot_export/setup labs
+1756389163216293  DIRECTORY          /Shared/donte_lightfoot_export/quantum_core_1769392348
+1756389163216305  DIRECTORY          /Shared/donte_lightfoot_export/fermionic_msrief_rpo_1769797805
+1756389163216308  DIRECTORY          /Shared/donte_lightfoot_export/fermionic_msrief_rpo_1769392234
+1756389163216311  DIRECTORY          /Shared/donte_lightfoot_export/lb_v2_outputs_1768452603
+1756389163216321  DIRECTORY          /Shared/donte_lightfoot_export/gdrive_mount
+1756389163216322  DIRECTORY          /Shared/donte_lightfoot_export/gemini-generate-1
+1756389163216175  NOTEBOOK   PYTHON  /Shared/donte_lightfoot_export/donte_resize_disk_500gb
+1756389163216176  NOTEBOOK   PYTHON  /Shared/donte_lightfoot_export/quantum_dbit_benchmark
+1756389163216177  NOTEBOOK   PYTHON  /Shared/donte_lightfoot_export/btcbreak_256_slice
+1756389163216178  NOTEBOOK   PYTHON  /Shared/donte_lightfoot_export/btcbreak_256_batch
+1756389163216179  NOTEBOOK   PYTHON  /Shared/donte_lightfoot_export/ibm_setup_and_test
+1756389163216180  NOTEBOOK   PYTHON  /Shared/donte_lightfoot_export/fermion_test
+1756389163216181  NOTEBOOK   PYTHON  /Shared/donte_lightfoot_export/run_all
+1756389163216182  NOTEBOOK   PYTHON  /Shared/donte_lightfoot_export/donte_gcp_vm_and_ssh
+1756389163216184  NOTEBOOK   PYTHON  /Shared/donte_lightfoot_export/btcbreak_256
+1756389163216185  NOTEBOOK   PYTHON  /Shared/donte_lightfoot_export/sentinel_anomaly
+1756389163216186  FILE               /Shared/donte_lightfoot_export/package-lock.json
+1756389163216187  NOTEBOOK   PYTHON  /Shared/donte_lightfoot_export/70d
+1756389163216188  NOTEBOOK   PYTHON  /Shared/donte_lightfoot_export/quantum_core_correct
+1756389163216189  NOTEBOOK   PYTHON  /Shared/donte_lightfoot_export/run_extraction
+1756389163216190  NOTEBOOK   PYTHON  /Shared/donte_lightfoot_export/materials
+1756389163216217  DIRECTORY          /Shared/donte_lightfoot_export/msrief_noise_1771635677_p2_quantum_msrief_rpo_bundle
+1756389163216218  DIRECTORY          /Shared/donte_lightfoot_export/quantum_core_1780355911
+1756389163216220  DIRECTORY          /Shared/donte_lightfoot_export/quantum_core_1781809444
+1756389163216222  DIRECTORY          /Shared/donte_lightfoot_export/msrief_noise_1769393176_p2_quantum_msrief_rpo_bundle
+1756389163216223  DIRECTORY          /Shared/donte_lightfoot_export/quantum_best_1770193258
+1756389163216225  DIRECTORY          /Shared/donte_lightfoot_export/lb_v2_outputs_1765593317
+1756389163216227  DIRECTORY          /Shared/donte_lightfoot_export/quantum_core_1781812631
+1756389163216198  NOTEBOOK   PYTHON  /Shared/donte_lightfoot_export/rief_cirq_demo
+1756389163216199  FILE               /Shared/donte_lightfoot_export/setup
+1756389163216201  NOTEBOOK   PYTHON  /Shared/donte_lightfoot_export/cmb_bridgeguard_fullstack
+1756389163216202  NOTEBOOK   PYTHON  /Shared/donte_lightfoot_export/msrief_noise_runner2
+1756389163216203  NOTEBOOK   PYTHON  /Shared/donte_lightfoot_export/drive_quantum_omniscan
+1756389163216204  FILE               /Shared/donte_lightfoot_export/README-cloudshell.txt
+1756389163216205  FILE               /Shared/donte_lightfoot_export/quantum_extract.py.bak
+1756389163216206  NOTEBOOK   PYTHON  /Shared/donte_lightfoot_export/btcbreak
+1756389163216240  DIRECTORY          /Shared/donte_lightfoot_export/msrief_noise_1770193296_p2_quantum_msrief_rpo_bundle
+1756389163216241  DIRECTORY          /Shared/donte_lightfoot_export/quantum_core_1769393184
+1756389163216243  DIRECTORY          /Shared/donte_lightfoot_export/quantum_core_1769857206
+1756389163216245  DIRECTORY          /Shared/donte_lightfoot_export/fermionic_msrief_rpo_1766739220
+1756389163216248  DIRECTORY          /Shared/donte_lightfoot_export/experiments
+1756389163216265  DIRECTORY          /Shared/donte_lightfoot_export/quantum_core_1765914307
+1756389163216267  DIRECTORY          /Shared/donte_lightfoot_export/quantum_core_1768452558
+1756389163216269  DIRECTORY          /Shared/donte_lightfoot_export/external_storage
+1756389163216270  DIRECTORY          /Shared/donte_lightfoot_export/fermionic_msrief_rpo_1769393146
+1756389163216273  DIRECTORY          /Shared/donte_lightfoot_export/msrief_noise_1771024099_p2_quantum_msrief_rpo_bundle
+1756389163216274  DIRECTORY          /Shared/donte_lightfoot_export/quantum_best_1780765967
+1756389163216276  DIRECTORY    /Shared/donte_lightfoot_export/fermionic_msrief_rpo_1775348584
+1756389163216279  DIRECTORY    /Shared/donte_lightfoot_export/quantum_core_1780765988
+1756389163216281  DIRECTORY    /Shared/donte_lightfoot_export/q_os

@@ -1,0 +1,1946 @@
+{
+  "metadata": {
+    "timestamp": "2026-01-15T19:44:26.189Z",
+    "version": "1.0.0",
+    "calculator": "Protein Cymatics Calculator",
+    "calculationTime": "2026-01-15T19:44:26.182Z"
+  },
+  "sequence_analysis": {
+    "sequence": "ACDEFGHIKLMNPQRSTVWY",
+    "length": 20,
+    "composition": {
+      "A": 1,
+      "C": 1,
+      "D": 1,
+      "E": 1,
+      "F": 1,
+      "G": 1,
+      "H": 1,
+      "I": 1,
+      "K": 1,
+      "L": 1,
+      "M": 1,
+      "N": 1,
+      "P": 1,
+      "Q": 1,
+      "R": 1,
+      "S": 1,
+      "T": 1,
+      "V": 1,
+      "W": 1,
+      "Y": 1
+    },
+    "total_charge": 0.5,
+    "average_hydrophobicity": -0.49000000000000005,
+    "average_size": 141.26,
+    "average_flexibility": 0.6650000000000001
+  },
+  "amino_acid_mappings": [
+    {
+      "position": 0,
+      "amino_acid": "A",
+      "name": "Alanine",
+      "raw_properties": {
+        "charge": 0,
+        "hydrophobicity": 1.8,
+        "size": 88.6,
+        "flexibility": 0.7,
+        "electronegativity": 0
+      },
+      "weighted_properties": {
+        "charge": 0,
+        "hydrophobicity": 2.16,
+        "size": 1.2403999999999997,
+        "flexibility": 0.7
+      }
+    },
+    {
+      "position": 1,
+      "amino_acid": "C",
+      "name": "Cysteine",
+      "raw_properties": {
+        "charge": 0,
+        "hydrophobicity": 2.5,
+        "size": 108.5,
+        "flexibility": 0.6,
+        "electronegativity": 0.1
+      },
+      "weighted_properties": {
+        "charge": 0,
+        "hydrophobicity": 3,
+        "size": 1.5189999999999997,
+        "flexibility": 0.6
+      }
+    },
+    {
+      "position": 2,
+      "amino_acid": "D",
+      "name": "Aspartic Acid",
+      "raw_properties": {
+        "charge": -1,
+        "hydrophobicity": -3.5,
+        "size": 111.1,
+        "flexibility": 0.8,
+        "electronegativity": 0.9
+      },
+      "weighted_properties": {
+        "charge": -1,
+        "hydrophobicity": -4.2,
+        "size": 1.5554,
+        "flexibility": 0.8
+      }
+    },
+    {
+      "position": 3,
+      "amino_acid": "E",
+      "name": "Glutamic Acid",
+      "raw_properties": {
+        "charge": -1,
+        "hydrophobicity": -3.5,
+        "size": 138.4,
+        "flexibility": 0.9,
+        "electronegativity": 0.9
+      },
+      "weighted_properties": {
+        "charge": -1,
+        "hydrophobicity": -4.2,
+        "size": 1.9376,
+        "flexibility": 0.9
+      }
+    },
+    {
+      "position": 4,
+      "amino_acid": "F",
+      "name": "Phenylalanine",
+      "raw_properties": {
+        "charge": 0,
+        "hydrophobicity": 2.8,
+        "size": 189.9,
+        "flexibility": 0.5,
+        "electronegativity": 0
+      },
+      "weighted_properties": {
+        "charge": 0,
+        "hydrophobicity": 3.36,
+        "size": 2.6586000000000003,
+        "flexibility": 0.5
+      }
+    },
+    {
+      "position": 5,
+      "amino_acid": "G",
+      "name": "Glycine",
+      "raw_properties": {
+        "charge": 0,
+        "hydrophobicity": -0.4,
+        "size": 60.1,
+        "flexibility": 1,
+        "electronegativity": 0
+      },
+      "weighted_properties": {
+        "charge": 0,
+        "hydrophobicity": -0.48,
+        "size": 0.8414,
+        "flexibility": 1
+      }
+    },
+    {
+      "position": 6,
+      "amino_acid": "H",
+      "name": "Histidine",
+      "raw_properties": {
+        "charge": 0.5,
+        "hydrophobicity": -3.2,
+        "size": 153.2,
+        "flexibility": 0.7,
+        "electronegativity": 0.5
+      },
+      "weighted_properties": {
+        "charge": 0.5,
+        "hydrophobicity": -3.84,
+        "size": 2.1447999999999996,
+        "flexibility": 0.7
+      }
+    },
+    {
+      "position": 7,
+      "amino_acid": "I",
+      "name": "Isoleucine",
+      "raw_properties": {
+        "charge": 0,
+        "hydrophobicity": 4.5,
+        "size": 166.7,
+        "flexibility": 0.4,
+        "electronegativity": 0
+      },
+      "weighted_properties": {
+        "charge": 0,
+        "hydrophobicity": 5.3999999999999995,
+        "size": 2.3337999999999997,
+        "flexibility": 0.4
+      }
+    },
+    {
+      "position": 8,
+      "amino_acid": "K",
+      "name": "Lysine",
+      "raw_properties": {
+        "charge": 1,
+        "hydrophobicity": -3.9,
+        "size": 168.6,
+        "flexibility": 0.9,
+        "electronegativity": 0.8
+      },
+      "weighted_properties": {
+        "charge": 1,
+        "hydrophobicity": -4.68,
+        "size": 2.3604,
+        "flexibility": 0.9
+      }
+    },
+    {
+      "position": 9,
+      "amino_acid": "L",
+      "name": "Leucine",
+      "raw_properties": {
+        "charge": 0,
+        "hydrophobicity": 3.8,
+        "size": 166.7,
+        "flexibility": 0.5,
+        "electronegativity": 0
+      },
+      "weighted_properties": {
+        "charge": 0,
+        "hydrophobicity": 4.56,
+        "size": 2.3337999999999997,
+        "flexibility": 0.5
+      }
+    },
+    {
+      "position": 10,
+      "amino_acid": "M",
+      "name": "Methionine",
+      "raw_properties": {
+        "charge": 0,
+        "hydrophobicity": 1.9,
+        "size": 162.9,
+        "flexibility": 0.6,
+        "electronegativity": 0.1
+      },
+      "weighted_properties": {
+        "charge": 0,
+        "hydrophobicity": 2.28,
+        "size": 2.2806,
+        "flexibility": 0.6
+      }
+    },
+    {
+      "position": 11,
+      "amino_acid": "N",
+      "name": "Asparagine",
+      "raw_properties": {
+        "charge": 0,
+        "hydrophobicity": -3.5,
+        "size": 114.1,
+        "flexibility": 0.8,
+        "electronegativity": 0.5
+      },
+      "weighted_properties": {
+        "charge": 0,
+        "hydrophobicity": -4.2,
+        "size": 1.5973999999999997,
+        "flexibility": 0.8
+      }
+    },
+    {
+      "position": 12,
+      "amino_acid": "P",
+      "name": "Proline",
+      "raw_properties": {
+        "charge": 0,
+        "hydrophobicity": -1.6,
+        "size": 112.7,
+        "flexibility": 0.3,
+        "electronegativity": 0
+      },
+      "weighted_properties": {
+        "charge": 0,
+        "hydrophobicity": -1.92,
+        "size": 1.5778,
+        "flexibility": 0.3
+      }
+    },
+    {
+      "position": 13,
+      "amino_acid": "Q",
+      "name": "Glutamine",
+      "raw_properties": {
+        "charge": 0,
+        "hydrophobicity": -3.5,
+        "size": 143.8,
+        "flexibility": 0.9,
+        "electronegativity": 0.5
+      },
+      "weighted_properties": {
+        "charge": 0,
+        "hydrophobicity": -4.2,
+        "size": 2.0132,
+        "flexibility": 0.9
+      }
+    },
+    {
+      "position": 14,
+      "amino_acid": "R",
+      "name": "Arginine",
+      "raw_properties": {
+        "charge": 1,
+        "hydrophobicity": -4.5,
+        "size": 173.4,
+        "flexibility": 0.9,
+        "electronegativity": 0.8
+      },
+      "weighted_properties": {
+        "charge": 1,
+        "hydrophobicity": -5.3999999999999995,
+        "size": 2.4276,
+        "flexibility": 0.9
+      }
+    },
+    {
+      "position": 15,
+      "amino_acid": "S",
+      "name": "Serine",
+      "raw_properties": {
+        "charge": 0,
+        "hydrophobicity": -0.8,
+        "size": 89,
+        "flexibility": 0.8,
+        "electronegativity": 0.3
+      },
+      "weighted_properties": {
+        "charge": 0,
+        "hydrophobicity": -0.96,
+        "size": 1.246,
+        "flexibility": 0.8
+      }
+    },
+    {
+      "position": 16,
+      "amino_acid": "T",
+      "name": "Threonine",
+      "raw_properties": {
+        "charge": 0,
+        "hydrophobicity": -0.7,
+        "size": 116.1,
+        "flexibility": 0.7,
+        "electronegativity": 0.3
+      },
+      "weighted_properties": {
+        "charge": 0,
+        "hydrophobicity": -0.84,
+        "size": 1.6254,
+        "flexibility": 0.7
+      }
+    },
+    {
+      "position": 17,
+      "amino_acid": "V",
+      "name": "Valine",
+      "raw_properties": {
+        "charge": 0,
+        "hydrophobicity": 4.2,
+        "size": 140,
+        "flexibility": 0.4,
+        "electronegativity": 0
+      },
+      "weighted_properties": {
+        "charge": 0,
+        "hydrophobicity": 5.04,
+        "size": 1.96,
+        "flexibility": 0.4
+      }
+    },
+    {
+      "position": 18,
+      "amino_acid": "W",
+      "name": "Tryptophan",
+      "raw_properties": {
+        "charge": 0,
+        "hydrophobicity": -0.9,
+        "size": 227.8,
+        "flexibility": 0.4,
+        "electronegativity": 0.2
+      },
+      "weighted_properties": {
+        "charge": 0,
+        "hydrophobicity": -1.08,
+        "size": 3.1892,
+        "flexibility": 0.4
+      }
+    },
+    {
+      "position": 19,
+      "amino_acid": "Y",
+      "name": "Tyrosine",
+      "raw_properties": {
+        "charge": 0,
+        "hydrophobicity": -1.3,
+        "size": 193.6,
+        "flexibility": 0.5,
+        "electronegativity": 0.3
+      },
+      "weighted_properties": {
+        "charge": 0,
+        "hydrophobicity": -1.56,
+        "size": 2.7103999999999995,
+        "flexibility": 0.5
+      }
+    }
+  ],
+  "parameters": {
+    "charge_weight": 1,
+    "hydrophobicity_weight": 1.2,
+    "size_weight": 1.4,
+    "flexibility_coupling": 1,
+    "base_coupling_strength": 0.1,
+    "domain_size": 11,
+    "stability_percentile": 50,
+    "layers": 2500,
+    "resolution": 64,
+    "lightfoot_constant": 0.16905,
+    "alpha": 0.5
+  },
+  "cymatics_calculation": {
+    "total_layers": 2500,
+    "resolution": 64,
+    "resonance_frequencies": [
+      {
+        "mode_numbers": {
+          "m": 0,
+          "n": 0,
+          "p": 1
+        },
+        "frequency": 0.9919727785929436,
+        "amplitude": 0.5,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 0,
+          "n": 1,
+          "p": 0
+        },
+        "frequency": 0.9919727785929436,
+        "amplitude": 0.5,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 1,
+          "n": 0,
+          "p": 0
+        },
+        "frequency": 0.9919727785929436,
+        "amplitude": 0.5,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 0,
+          "n": 0,
+          "p": 2
+        },
+        "frequency": 1.9839455571858873,
+        "amplitude": 0.3333333333333333,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 0,
+          "n": 1,
+          "p": 1
+        },
+        "frequency": 1.4028613569910644,
+        "amplitude": 0.3333333333333333,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 0,
+          "n": 2,
+          "p": 0
+        },
+        "frequency": 1.9839455571858873,
+        "amplitude": 0.3333333333333333,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 1,
+          "n": 0,
+          "p": 1
+        },
+        "frequency": 1.4028613569910644,
+        "amplitude": 0.3333333333333333,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 1,
+          "n": 1,
+          "p": 0
+        },
+        "frequency": 1.4028613569910644,
+        "amplitude": 0.3333333333333333,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 2,
+          "n": 0,
+          "p": 0
+        },
+        "frequency": 1.9839455571858873,
+        "amplitude": 0.3333333333333333,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 0,
+          "n": 1,
+          "p": 2
+        },
+        "frequency": 2.2181185647631705,
+        "amplitude": 0.25,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 0,
+          "n": 2,
+          "p": 1
+        },
+        "frequency": 2.2181185647631705,
+        "amplitude": 0.25,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 0,
+          "n": 3,
+          "p": 0
+        },
+        "frequency": 2.975918335778831,
+        "amplitude": 0.25,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 1,
+          "n": 0,
+          "p": 2
+        },
+        "frequency": 2.2181185647631705,
+        "amplitude": 0.25,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 1,
+          "n": 1,
+          "p": 1
+        },
+        "frequency": 1.718147252248251,
+        "amplitude": 0.25,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 1,
+          "n": 2,
+          "p": 0
+        },
+        "frequency": 2.2181185647631705,
+        "amplitude": 0.25,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 2,
+          "n": 0,
+          "p": 1
+        },
+        "frequency": 2.2181185647631705,
+        "amplitude": 0.25,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 2,
+          "n": 1,
+          "p": 0
+        },
+        "frequency": 2.2181185647631705,
+        "amplitude": 0.25,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 3,
+          "n": 0,
+          "p": 0
+        },
+        "frequency": 2.975918335778831,
+        "amplitude": 0.25,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 0,
+          "n": 2,
+          "p": 2
+        },
+        "frequency": 2.805722713982129,
+        "amplitude": 0.2,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 0,
+          "n": 3,
+          "p": 1
+        },
+        "frequency": 3.13689335723962,
+        "amplitude": 0.2,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 0,
+          "n": 4,
+          "p": 0
+        },
+        "frequency": 3.9678911143717746,
+        "amplitude": 0.2,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 1,
+          "n": 1,
+          "p": 2
+        },
+        "frequency": 2.429827146283544,
+        "amplitude": 0.2,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 1,
+          "n": 2,
+          "p": 1
+        },
+        "frequency": 2.429827146283544,
+        "amplitude": 0.2,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 1,
+          "n": 3,
+          "p": 0
+        },
+        "frequency": 3.13689335723962,
+        "amplitude": 0.2,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 2,
+          "n": 0,
+          "p": 2
+        },
+        "frequency": 2.805722713982129,
+        "amplitude": 0.2,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 2,
+          "n": 1,
+          "p": 1
+        },
+        "frequency": 2.429827146283544,
+        "amplitude": 0.2,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 2,
+          "n": 2,
+          "p": 0
+        },
+        "frequency": 2.805722713982129,
+        "amplitude": 0.2,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 3,
+          "n": 0,
+          "p": 1
+        },
+        "frequency": 3.13689335723962,
+        "amplitude": 0.2,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 3,
+          "n": 1,
+          "p": 0
+        },
+        "frequency": 3.13689335723962,
+        "amplitude": 0.2,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 4,
+          "n": 0,
+          "p": 0
+        },
+        "frequency": 3.9678911143717746,
+        "amplitude": 0.2,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 0,
+          "n": 3,
+          "p": 2
+        },
+        "frequency": 3.576608717081345,
+        "amplitude": 0.16666666666666666,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 0,
+          "n": 4,
+          "p": 1
+        },
+        "frequency": 4.090008543876148,
+        "amplitude": 0.16666666666666666,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 0,
+          "n": 5,
+          "p": 0
+        },
+        "frequency": 4.9598638929647185,
+        "amplitude": 0.16666666666666666,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 1,
+          "n": 2,
+          "p": 2
+        },
+        "frequency": 2.975918335778831,
+        "amplitude": 0.16666666666666666,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 1,
+          "n": 3,
+          "p": 1
+        },
+        "frequency": 3.2900015088390853,
+        "amplitude": 0.16666666666666666,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 1,
+          "n": 4,
+          "p": 0
+        },
+        "frequency": 4.090008543876148,
+        "amplitude": 0.16666666666666666,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 2,
+          "n": 1,
+          "p": 2
+        },
+        "frequency": 2.975918335778831,
+        "amplitude": 0.16666666666666666,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 2,
+          "n": 2,
+          "p": 1
+        },
+        "frequency": 2.975918335778831,
+        "amplitude": 0.16666666666666666,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 2,
+          "n": 3,
+          "p": 0
+        },
+        "frequency": 3.576608717081345,
+        "amplitude": 0.16666666666666666,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 3,
+          "n": 0,
+          "p": 2
+        },
+        "frequency": 3.576608717081345,
+        "amplitude": 0.16666666666666666,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 3,
+          "n": 1,
+          "p": 1
+        },
+        "frequency": 3.2900015088390853,
+        "amplitude": 0.16666666666666666,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 3,
+          "n": 2,
+          "p": 0
+        },
+        "frequency": 3.576608717081345,
+        "amplitude": 0.16666666666666666,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 4,
+          "n": 0,
+          "p": 1
+        },
+        "frequency": 4.090008543876148,
+        "amplitude": 0.16666666666666666,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 4,
+          "n": 1,
+          "p": 0
+        },
+        "frequency": 4.090008543876148,
+        "amplitude": 0.16666666666666666,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 5,
+          "n": 0,
+          "p": 0
+        },
+        "frequency": 4.9598638929647185,
+        "amplitude": 0.16666666666666666,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 0,
+          "n": 4,
+          "p": 2
+        },
+        "frequency": 4.436237129526341,
+        "amplitude": 0.14285714285714285,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 0,
+          "n": 5,
+          "p": 1
+        },
+        "frequency": 5.058088554998275,
+        "amplitude": 0.14285714285714285,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 1,
+          "n": 3,
+          "p": 2
+        },
+        "frequency": 3.711622274500959,
+        "amplitude": 0.14285714285714285,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 1,
+          "n": 4,
+          "p": 1
+        },
+        "frequency": 4.208584070973193,
+        "amplitude": 0.14285714285714285,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 1,
+          "n": 5,
+          "p": 0
+        },
+        "frequency": 5.058088554998275,
+        "amplitude": 0.14285714285714285,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 2,
+          "n": 2,
+          "p": 2
+        },
+        "frequency": 3.436294504496502,
+        "amplitude": 0.14285714285714285,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 2,
+          "n": 3,
+          "p": 1
+        },
+        "frequency": 3.711622274500959,
+        "amplitude": 0.14285714285714285,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 2,
+          "n": 4,
+          "p": 0
+        },
+        "frequency": 4.436237129526341,
+        "amplitude": 0.14285714285714285,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 3,
+          "n": 1,
+          "p": 2
+        },
+        "frequency": 3.711622274500959,
+        "amplitude": 0.14285714285714285,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 3,
+          "n": 2,
+          "p": 1
+        },
+        "frequency": 3.711622274500959,
+        "amplitude": 0.14285714285714285,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 3,
+          "n": 3,
+          "p": 0
+        },
+        "frequency": 4.208584070973193,
+        "amplitude": 0.14285714285714285,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 4,
+          "n": 0,
+          "p": 2
+        },
+        "frequency": 4.436237129526341,
+        "amplitude": 0.14285714285714285,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 4,
+          "n": 1,
+          "p": 1
+        },
+        "frequency": 4.208584070973193,
+        "amplitude": 0.14285714285714285,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 4,
+          "n": 2,
+          "p": 0
+        },
+        "frequency": 4.436237129526341,
+        "amplitude": 0.14285714285714285,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 5,
+          "n": 0,
+          "p": 1
+        },
+        "frequency": 5.058088554998275,
+        "amplitude": 0.14285714285714285,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 5,
+          "n": 1,
+          "p": 0
+        },
+        "frequency": 5.058088554998275,
+        "amplitude": 0.14285714285714285,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 0,
+          "n": 5,
+          "p": 2
+        },
+        "frequency": 5.341936896914147,
+        "amplitude": 0.125,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 1,
+          "n": 4,
+          "p": 2
+        },
+        "frequency": 4.545790345237834,
+        "amplitude": 0.125,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 1,
+          "n": 5,
+          "p": 1
+        },
+        "frequency": 5.154441756744753,
+        "amplitude": 0.125,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 2,
+          "n": 3,
+          "p": 2
+        },
+        "frequency": 4.090008543876148,
+        "amplitude": 0.125,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 2,
+          "n": 4,
+          "p": 1
+        },
+        "frequency": 4.545790345237834,
+        "amplitude": 0.125,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 2,
+          "n": 5,
+          "p": 0
+        },
+        "frequency": 5.341936896914147,
+        "amplitude": 0.125,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 3,
+          "n": 2,
+          "p": 2
+        },
+        "frequency": 4.090008543876148,
+        "amplitude": 0.125,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 3,
+          "n": 3,
+          "p": 1
+        },
+        "frequency": 4.3239090966298885,
+        "amplitude": 0.125,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 3,
+          "n": 4,
+          "p": 0
+        },
+        "frequency": 4.9598638929647185,
+        "amplitude": 0.125,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 4,
+          "n": 1,
+          "p": 2
+        },
+        "frequency": 4.545790345237834,
+        "amplitude": 0.125,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 4,
+          "n": 2,
+          "p": 1
+        },
+        "frequency": 4.545790345237834,
+        "amplitude": 0.125,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 4,
+          "n": 3,
+          "p": 0
+        },
+        "frequency": 4.9598638929647185,
+        "amplitude": 0.125,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 5,
+          "n": 0,
+          "p": 2
+        },
+        "frequency": 5.341936896914147,
+        "amplitude": 0.125,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 5,
+          "n": 1,
+          "p": 1
+        },
+        "frequency": 5.154441756744753,
+        "amplitude": 0.125,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 5,
+          "n": 2,
+          "p": 0
+        },
+        "frequency": 5.341936896914147,
+        "amplitude": 0.125,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 1,
+          "n": 5,
+          "p": 2
+        },
+        "frequency": 5.43325867266433,
+        "amplitude": 0.1111111111111111,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 2,
+          "n": 4,
+          "p": 2
+        },
+        "frequency": 4.859654292567088,
+        "amplitude": 0.1111111111111111,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 2,
+          "n": 5,
+          "p": 1
+        },
+        "frequency": 5.43325867266433,
+        "amplitude": 0.1111111111111111,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 3,
+          "n": 3,
+          "p": 2
+        },
+        "frequency": 4.652764754028181,
+        "amplitude": 0.1111111111111111,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 3,
+          "n": 4,
+          "p": 1
+        },
+        "frequency": 5.058088554998275,
+        "amplitude": 0.1111111111111111,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 3,
+          "n": 5,
+          "p": 0
+        },
+        "frequency": 5.7841455529714825,
+        "amplitude": 0.1111111111111111,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 4,
+          "n": 2,
+          "p": 2
+        },
+        "frequency": 4.859654292567088,
+        "amplitude": 0.1111111111111111,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 4,
+          "n": 3,
+          "p": 1
+        },
+        "frequency": 5.058088554998275,
+        "amplitude": 0.1111111111111111,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 4,
+          "n": 4,
+          "p": 0
+        },
+        "frequency": 5.611445427964258,
+        "amplitude": 0.1111111111111111,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 5,
+          "n": 1,
+          "p": 2
+        },
+        "frequency": 5.43325867266433,
+        "amplitude": 0.1111111111111111,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 5,
+          "n": 2,
+          "p": 1
+        },
+        "frequency": 5.43325867266433,
+        "amplitude": 0.1111111111111111,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 5,
+          "n": 3,
+          "p": 0
+        },
+        "frequency": 5.7841455529714825,
+        "amplitude": 0.1111111111111111,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 2,
+          "n": 5,
+          "p": 2
+        },
+        "frequency": 5.698449770287562,
+        "amplitude": 0.1,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 3,
+          "n": 4,
+          "p": 2
+        },
+        "frequency": 5.341936896914147,
+        "amplitude": 0.1,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 3,
+          "n": 5,
+          "p": 1
+        },
+        "frequency": 5.8685901008188655,
+        "amplitude": 0.1,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 4,
+          "n": 3,
+          "p": 2
+        },
+        "frequency": 5.341936896914147,
+        "amplitude": 0.1,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 4,
+          "n": 4,
+          "p": 1
+        },
+        "frequency": 5.698449770287562,
+        "amplitude": 0.1,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 4,
+          "n": 5,
+          "p": 0
+        },
+        "frequency": 6.351724941482086,
+        "amplitude": 0.1,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 5,
+          "n": 2,
+          "p": 2
+        },
+        "frequency": 5.698449770287562,
+        "amplitude": 0.1,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 5,
+          "n": 3,
+          "p": 1
+        },
+        "frequency": 5.8685901008188655,
+        "amplitude": 0.1,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 5,
+          "n": 4,
+          "p": 0
+        },
+        "frequency": 6.351724941482086,
+        "amplitude": 0.1,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 3,
+          "n": 5,
+          "p": 2
+        },
+        "frequency": 6.1149308869223855,
+        "amplitude": 0.09090909090909091,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 4,
+          "n": 4,
+          "p": 2
+        },
+        "frequency": 5.951836671557662,
+        "amplitude": 0.09090909090909091,
+        "sequence_modifier": -0.08027221407056319
+      },
+      {
+        "mode_numbers": {
+          "m": 4,
+          "n": 5,
+          "p": 1
+        },
+        "frequency": 6.42871835794002,
+        "amplitude": 0.09090909090909091,
+        "sequence_modifier": -0.08027221407056319
+      }
+    ],
+    "dominant_modes": [
+      {
+        "m": 0,
+        "n": 0,
+        "p": 1,
+        "frequency": 0.9919727785929436
+      },
+      {
+        "m": 0,
+        "n": 1,
+        "p": 0,
+        "frequency": 0.9919727785929436
+      },
+      {
+        "m": 1,
+        "n": 0,
+        "p": 0,
+        "frequency": 0.9919727785929436
+      },
+      {
+        "m": 0,
+        "n": 0,
+        "p": 2,
+        "frequency": 1.9839455571858873
+      },
+      {
+        "m": 0,
+        "n": 1,
+        "p": 1,
+        "frequency": 1.4028613569910644
+      }
+    ]
+  },
+  "pattern_characteristics": {
+    "statistics": {
+      "mean_amplitude": 0.5569192649320055,
+      "standard_deviation": 0.16234223881875007,
+      "min_amplitude": 0,
+      "max_amplitude": 1
+    },
+    "nodal_positions": [
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -1,
+          "z": -0.875
+        },
+        "amplitude": 0.44965807251968465,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -1,
+          "z": -0.5625
+        },
+        "amplitude": 0.4867529781672442,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -1,
+          "z": 0.46875
+        },
+        "amplitude": 0.4895499677071974,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.96875,
+          "z": -0.59375
+        },
+        "amplitude": 0.4867529781672442,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.96875,
+          "z": 0.4375
+        },
+        "amplitude": 0.4895499677071974,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.9375,
+          "z": -0.625
+        },
+        "amplitude": 0.3080123201679867,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.9375,
+          "z": 0.40625
+        },
+        "amplitude": 0.4895499677071974,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.90625,
+          "z": -0.65625
+        },
+        "amplitude": 0.3080123201679867,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.90625,
+          "z": 0.375
+        },
+        "amplitude": 0.45361446474835826,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.875,
+          "z": -0.6875
+        },
+        "amplitude": 0.3080123201679867,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.875,
+          "z": 0.34375
+        },
+        "amplitude": 0.45361446474835826,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.84375,
+          "z": -0.71875
+        },
+        "amplitude": 0.3007160675920242,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.84375,
+          "z": 0.3125
+        },
+        "amplitude": 0.45361446474835826,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.8125,
+          "z": -0.75
+        },
+        "amplitude": 0.3007160675920242,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.8125,
+          "z": 0.28125
+        },
+        "amplitude": 0.4678198873363246,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.78125,
+          "z": -0.78125
+        },
+        "amplitude": 0.3007160675920242,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.78125,
+          "z": 0.25
+        },
+        "amplitude": 0.4678198873363246,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.75,
+          "z": -0.8125
+        },
+        "amplitude": 0.44965807251968465,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.75,
+          "z": 0.21875
+        },
+        "amplitude": 0.4678198873363245,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.71875,
+          "z": -0.84375
+        },
+        "amplitude": 0.44965807251968476,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.71875,
+          "z": -0.53125
+        },
+        "amplitude": 0.4867529781672442,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.6875,
+          "z": -0.875
+        },
+        "amplitude": 0.44965807251968465,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.6875,
+          "z": -0.5625
+        },
+        "amplitude": 0.4867529781672442,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.6875,
+          "z": 0.46875
+        },
+        "amplitude": 0.4895499677071974,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.65625,
+          "z": -0.59375
+        },
+        "amplitude": 0.4867529781672442,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.65625,
+          "z": 0.4375
+        },
+        "amplitude": 0.4895499677071974,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.625,
+          "z": -0.625
+        },
+        "amplitude": 0.3080123201679867,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.625,
+          "z": 0.40625
+        },
+        "amplitude": 0.4895499677071974,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.59375,
+          "z": -0.65625
+        },
+        "amplitude": 0.3080123201679867,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.59375,
+          "z": 0.375
+        },
+        "amplitude": 0.45361446474835826,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.5625,
+          "z": -0.6875
+        },
+        "amplitude": 0.30801232016798663,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.5625,
+          "z": 0.34375
+        },
+        "amplitude": 0.45361446474835826,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.53125,
+          "z": -0.71875
+        },
+        "amplitude": 0.3007160675920242,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.53125,
+          "z": 0.3125
+        },
+        "amplitude": 0.45361446474835826,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.5,
+          "z": -0.75
+        },
+        "amplitude": 0.3007160675920242,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.5,
+          "z": 0.28125
+        },
+        "amplitude": 0.4678198873363246,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.46875,
+          "z": -0.78125
+        },
+        "amplitude": 0.3007160675920242,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.46875,
+          "z": 0.25
+        },
+        "amplitude": 0.4678198873363246,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.4375,
+          "z": -0.8125
+        },
+        "amplitude": 0.44965807251968476,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.4375,
+          "z": 0.21875
+        },
+        "amplitude": 0.4678198873363245,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.40625,
+          "z": -0.84375
+        },
+        "amplitude": 0.44965807251968476,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.40625,
+          "z": -0.53125
+        },
+        "amplitude": 0.4867529781672442,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.375,
+          "z": -0.875
+        },
+        "amplitude": 0.44965807251968476,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.375,
+          "z": -0.5625
+        },
+        "amplitude": 0.4867529781672442,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.375,
+          "z": 0.46875
+        },
+        "amplitude": 0.4895499677071974,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.34375,
+          "z": -0.59375
+        },
+        "amplitude": 0.4867529781672442,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.34375,
+          "z": 0.4375
+        },
+        "amplitude": 0.4895499677071974,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.3125,
+          "z": -0.625
+        },
+        "amplitude": 0.3080123201679867,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.3125,
+          "z": 0.40625
+        },
+        "amplitude": 0.4895499677071974,
+        "type": "saddle"
+      },
+      {
+        "coordinates": {
+          "x": -1,
+          "y": -0.28125,
+          "z": -0.65625
+        },
+        "amplitude": 0.3080123201679867,
+        "type": "saddle"
+      }
+    ],
+    "stable_region_count": 757,
+    "saddle_point_count": 8571,
+    "stable_fraction": 0.03558349609375
+  },
+  "mathematical_validation": {
+    "wave_equation": "dx/dt = α·θ - λ·x",
+    "forcing_function": "θ = weighted_charge + weighted_hydro/5.0 + weighted_size × 0.1",
+    "eigenfrequency_formula": "f = √(m² + n² + p²) × (1 + seq_modifier × 0.1)",
+    "coupling_formula": "coupling = flex_i × flex_j × base_coupling",
+    "primal_logic_parameters": {
+      "lambda": 0.16905,
+      "alpha": 0.5,
+      "theta_contributions": [
+        "charge",
+        "hydrophobicity",
+        "size"
+      ]
+    }
+  },
+  "quantum_circuit_spec": {
+    "qubit_count": 20,
+    "total_layers": 2500,
+    "gate_types": [
+      "Ry (initialization)",
+      "Rz (eigenfrequency)",
+      "Rx (wave evolution)",
+      "CZ (coupling)"
+    ],
+    "estimated_gate_count": 20000,
+    "entanglement_structure": "linear nearest-neighbor",
+    "measurement_basis": "computational (Z)"
+  },
+  "reproducibility": {
+    "random_seed": null,
+    "checksum": "0872a848"
+  }
+}

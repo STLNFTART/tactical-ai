@@ -4,15 +4,23 @@ emoji: 🌀
 colorFrom: blue
 colorTo: purple
 sdk: gradio
-sdk_version: 4.44.0
+sdk_version: 5.9.1
+python_version: "3.12"
 app_file: app.py
 pinned: false
 license: mit
+short_description: SRC kernel + Amyloid β-42 prototype + PrimalLang
+tags:
+  - symbolic-recursion
+  - quantum-simulation
+  - amyloid-beta
+  - coherence-kernel
+  - primallang
 ---
 
 # Symbolic Recursion Coherence Kernel
 
-Inference model for **Symbolic Recursion as a Meta-Operator for Coherence in Complex Systems**.
+Inference stack for **Symbolic Recursion as a Meta-Operator for Coherence in Complex Systems**, plus an open **Amyloid beta-42 4-qubit quantum prototype** (full circuit embedded in the model).
 
 ## Operators
 

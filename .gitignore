@@ -1,5 +1,7 @@
 .env
 .env.local
+.env.*
+!.env.example
 *.pyc
 __pycache__/
 .pytest_cache/
@@ -18,3 +20,9 @@ symbolic-recursive-engine/
 *.log
 .DS_Store
 Thumbs.db
+.databrickscfg
+**/secrets.*
+*.pem
+*.ppk
+.idea/
+.vscode/
