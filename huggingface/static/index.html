@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Symbolic Recursion Coherence + Amyloid β-42</title>
+  <style>
+    :root { --bg:#0b1220; --card:#121a2b; --text:#e8eefc; --muted:#9db0d0; --accent:#6ea8ff; --ok:#3dd68c; }
+    body { margin:0; font-family: ui-sans-serif, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif; background:radial-gradient(1200px 600px at 10% -10%, #1a2744, var(--bg)); color:var(--text); line-height:1.5; }
+    main { max-width:920px; margin:0 auto; padding:2.5rem 1.25rem 4rem; }
+    h1 { font-size:1.85rem; margin:0 0 .5rem; }
+    h2 { font-size:1.15rem; margin:1.75rem 0 .6rem; }
+    p, li { color:var(--muted); }
+    .card { background:var(--card); border:1px solid #24314d; border-radius:14px; padding:1.1rem 1.2rem; margin:1rem 0; }
+    a { color:var(--accent); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .pill { display:inline-block; background:#1d2b48; color:#cfe0ff; border-radius:999px; padding:.2rem .65rem; font-size:.8rem; margin-right:.35rem; }
+    code { background:#0a101c; padding:.1rem .35rem; border-radius:6px; color:#d7e6ff; }
+    .warn { border-left:4px solid #f0b429; }
+    .ok { border-left:4px solid var(--ok); }
+    ul { padding-left:1.2rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="pill">Open research</span>
+    <span class="pill">MIT</span>
+    <span class="pill">Not clinical</span>
+    <h1>Symbolic Recursion Coherence</h1>
+    <p>
+      Open stack by <strong style="color:var(--text)">Donte Lightfoot</strong>:
+      coherence kernel (Dx / O(f) / Q(t)), DBITS modules, and an
+      <strong style="color:var(--text)">Amyloid beta-42 4-qubit quantum prototype</strong>
+      with the full circuit embedded in the model.
+    </p>
+
+    <div class="card ok">
+      <h2>Where to get the code</h2>
+      <ul>
+        <li><a href="https://github.com/STLNFTART/symbolic-recursion-coherence">GitHub — full repository</a></li>
+        <li><a href="https://huggingface.co/dontelightfoot/symbolic-recursion-coherence">Hugging Face model pack (SRC)</a></li>
+        <li><a href="https://huggingface.co/dontelightfoot/amyloid-beta-42-quantum-prototype">Hugging Face — Amyloid β-42 package</a></li>
+      </ul>
+    </div>
+
+    <div class="card warn">
+      <h2>Claim boundary (please read)</h2>
+      <p>
+        The Amyloid exhibit is a <strong style="color:var(--text)">4-qubit / 4-site truncated prototype</strong>.
+        It is <strong style="color:var(--text)">not</strong> a full biological Amyloid beta-42 molecular model,
+        not medical advice, and not a clinical diagnostic tool.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Quick start</h2>
+      <pre style="white-space:pre-wrap;background:#0a101c;padding:1rem;border-radius:10px;color:#d7e6ff;overflow:auto"><code>pip install numpy
+# clone GitHub or download the HF model pack
+from symbolic_recursion.models.amyloid_beta import AmyloidBeta42Model
+m = AmyloidBeta42Model()
+print(m.run())            # integrity + metrics
+print(m.full_circuit)     # complete circuit dump</code></pre>
+    </div>
+
+    <div class="card">
+      <h2>What’s inside</h2>
+      <ul>
+        <li>Original statevector, samples, Hamiltonian, full circuit (SHA-256 verified)</li>
+        <li>Full-spectrum analysis charts + evidence PDF</li>
+        <li>SRC kernel tools, DBITS proofs, PrimalLang bridge</li>
+      </ul>
+    </div>
+
+    <p style="margin-top:2rem;font-size:.9rem">
+      Built for transparent inspection and learning. Feedback welcome.
+    </p>
+  </main>
+</body>
+</html>
